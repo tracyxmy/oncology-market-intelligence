@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "version": "2025.03",
+    "lastUpdated": "2026-03-22",
+    "nextScheduledUpdate": "2026-06-01",
+    "dataSources": ["SEER", "GLOBOCAN 2022", "NCCN v1.2026", "NCC"]
+  },
+  "epidemiology": {
+    "united_states": {
+      "newCases": {
+        "value": 310720,
+        "year": "2025 (est.)",
+        "femaleOnly": 298560,
+        "male": 2790
+      },
+      "deaths": {
+        "value": 42250,
+        "year": "2025 (est.)",
+        "femaleOnly": 41870,
+        "male": 530
+      },
+      "incidenceRate": 127.1,
+      "mortalityRate": 19.0,
+      "fiveYearSurvival": 91.7,
+      "medianAgeAtDiagnosis": 63,
+      "metastaticAtPresentation": 6.0,
+      "source": "SEER 2021-2022, ACS 2025"
+    },
+    "china": {
+      "newCases": {
+        "value": 357200,
+        "year": "2022"
+      },
+      "deaths": {
+        "value": 75000,
+        "year": "2022"
+      },
+      "incidenceRateASIR": 35.57,
+      "mortalityRateASMR": 7.15,
+      "crudeIncidenceRate": 50.81,
+      "crudeMortalityRate": 10.78,
+      "percentOfFemaleCancers": 15.6,
+      "medianAgeAtDiagnosis": 49,
+      "metastaticAtPresentation": 6.5,
+      "source": "National Cancer Center China, China CDC 2023"
+    },
+    "global": {
+      "newCases": {
+        "value": 2300000,
+        "year": "2022"
+      },
+      "deaths": {
+        "value": 666000,
+        "year": "2022"
+      },
+      "incidenceRateASIR": 52.8,
+      "mortalityRateASMR": 13.3,
+      "fiveYearPrevalence": 7800000,
+      "lifetimeRisk": "1 in 8 (12.5%)",
+      "source": "GLOBOCAN 2022"
+    }
+  },
+  "subtypes": {
+    "hr_positive_her2_negative": {
+      "name": "HR+/HER2- (Luminal A-like)",
+      "definition": "ER+/PR+/HER2-, Ki-67 low",
+      "usPrevalence": 70,
+      "chinaPrevalence": 67.5,
+      "characteristics": "Most common; good prognosis; endocrine-sensitive"
+    },
+    "hr_positive_her2_positive": {
+      "name": "HR+/HER2+ (Luminal B-like)",
+      "definition": "ER+/HER2+",
+      "usPrevalence": 10,
+      "chinaPrevalence": 12.5,
+      "characteristics": "Dual therapy: endocrine + anti-HER2"
+    },
+    "hr_negative_her2_positive": {
+      "name": "HR-/HER2+ (HER2-enriched)",
+      "definition": "ER-/PR-/HER2+",
+      "usPrevalence": 5,
+      "chinaPrevalence": 6.5,
+      "characteristics": "Aggressive; anti-HER2 therapy effective"
+    },
+    "triple_negative": {
+      "name": "TNBC",
+      "definition": "ER-/PR-/HER2-",
+      "usPrevalence": 15,
+      "chinaPrevalence": 17.5,
+      "characteristics": "More common in younger/Black women; chemotherapy-based"
+    }
+  },
+  "treatment": {
+    "earlyStage": {
+      "hr_positive_her2_negative": [
+        {
+          "line": "1L Adjuvant",
+          "biomarker": "HR+/HER2-, High Risk (N+)",
+          "regimen": "Abemaciclib 150mg BID × 2yr + ET",
+          "notes": "CDK4/6 inhibitor; Category 1 (NCCN)",
+          "keyTrial": "monarchE"
+        },
+        {
+          "line": "1L Adjuvant",
+          "biomarker": "HR+/HER2-, High Risk (N+)",
+          "regimen": "Ribociclib 400mg daily × 3yr + ET",
+          "notes": "CDK4/6 inhibitor; Category 1 (NCCN)",
+          "keyTrial": "NATALEE"
+        }
+      ],
+      "her2_positive": [
+        {
+          "line": "1L Adjuvant",
+          "biomarker": "HER2+, Node+ or T>2cm",
+          "regimen": "Trastuzumab + Pertuzumab + Chemo (AC-THP)",
+          "notes": "Dual HER2 blockade; Category 1",
+          "keyTrial": "APHINITY"
+        },
+        {
+          "line": "Adjuvant",
+          "biomarker": "HER2+, Residual Disease",
+          "regimen": "T-DM1",
+          "notes": "Post-neoadjuvant with residual disease",
+          "keyTrial": "KATHERINE"
+        }
+      ],
+      "tnbc": [
+        {
+          "line": "1L Adjuvant",
+          "biomarker": "TNBC, Stage II-III",
+          "regimen": "Pembrolizumab + Chemo → Pembrolizumab × 9 cycles",
+          "notes": "PD-L1+ preferred; Category 1",
+          "keyTrial": "KEYNOTE-522"
+        },
+        {
+          "line": "1L Adjuvant",
+          "biomarker": "TNBC, gBRCA mutated",
+          "regimen": "Olaparib × 1 year",
+          "notes": "Post-chemotherapy for high-risk",
+          "keyTrial": "OlympiA"
+        }
+      ]
+    },
+    "metastatic": {
+      "hr_positive_her2_negative": [
+        {
+          "line": "1L",
+          "regimen": "CDK4/6 inhibitor + AI",
+          "specificDrugs": ["Palbociclib", "Ribociclib", "Abemaciclib"],
+          "keyTrials": ["MONALEESA-2", "PALOMA-2", "MONARCH-3"]
+        },
+        {
+          "line": "1L (post-CDK4/6)",
+          "regimen": "Elacestrant (ESR1 mut+)",
+          "keyTrial": "EMERALD"
+        }
+      ],
+      "her2_positive": [
+        {
+          "line": "1L",
+          "regimen": "THP: Trastuzumab + Pertuzumab + Taxane",
+          "keyTrial": "CLEOPATRA"
+        },
+        {
+          "line": "2L",
+          "regimen": "Trastuzumab Deruxtecan (T-DXd)",
+          "keyTrial": "DESTINY-Breast03"
+        }
+      ],
+      "tnbc": [
+        {
+          "line": "1L (PD-L1+)",
+          "regimen": "Pembrolizumab + Chemo",
+          "keyTrial": "KEYNOTE-355"
+        },
+        {
+          "line": "1L (PD-L1+)",
+          "regimen": "SG + Pembrolizumab",
+          "keyTrial": "ASCENT-04"
+        },
+        {
+          "line": "2L+",
+          "regimen": "Sacituzumab Govitecan",
+          "keyTrial": "ASCENT"
+        }
+      ]
+    }
+  },
+  "pipeline": [
+    {
+      "drug": "Sacituzumab Govitecan",
+      "company": "Gilead",
+      "mechanism": "TROP2 ADC",
+      "indication": "1L TNBC",
+      "phase": "Phase 3",
+      "status": "Approved (NCCN Cat 1)",
+      "trial": "ASCENT-03/04"
+    },
+    {
+      "drug": "Trastuzumab Deruxtecan",
+      "company": "AZ/Daiichi",
+      "mechanism": "HER2 ADC",
+      "indication": "HER2+ MBC (earlier lines)",
+      "phase": "Phase 3",
+      "status": "Active",
+      "trial": "DESTINY-Breast06"
+    },
+    {
+      "drug": "Capivasertib",
+      "company": "AstraZeneca",
+      "mechanism": "AKT inhibitor",
+      "indication": "HR+/HER2- (PI3K/AKT/PTEN)",
+      "phase": "Phase 3",
+      "status": "Approved",
+      "trial": "CAPItello-291"
+    },
+    {
+      "drug": "Dato-DXd",
+      "company": "AZ/Daiichi",
+      "mechanism": "TROP2 ADC",
+      "indication": "HR+/HER2- & TNBC",
+      "phase": "Phase 3",
+      "status": "Active",
+      "trial": "TROPION-Breast01"
+    }
+  ],
+  "guidelines": {
+    "nccn": {
+      "version": "v1.2026",
+      "url": "https://www.nccn.org/professionals/physician_gls/pdf/breast.pdf"
+    },
+    "esmo": {
+      "version": "2024",
+      "url": "https://www.esmo.org/guidelines"
+    },
+    "csco": {
+      "version": "2024",
+      "url": "https://www.csco.org.cn/"
+    }
+  }
+}

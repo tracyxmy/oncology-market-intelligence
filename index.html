@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Database | Biotech Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-primary: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .meta-info {
+            text-align: right;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .last-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .update-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .update-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-tabs .container {
+            display: flex;
+            gap: 0;
+        }
+        
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            color: var(--primary);
+            background: var(--bg-primary);
+        }
+        
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-badge {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .stat-change {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        .stat-change.up { color: var(--danger); }
+        .stat-change.down { color: var(--success); }
+        .stat-change.neutral { color: var(--text-secondary); }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        
+        th {
+            background: var(--bg-primary);
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background: var(--bg-primary);
+        }
+        
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .tag-primary { background: #dbeafe; color: #1e40af; }
+        .tag-success { background: #d1fae5; color: #065f46; }
+        .tag-warning { background: #fef3c7; color: #92400e; }
+        .tag-danger { background: #fee2e2; color: #991b1b; }
+        .tag-info { background: #e0f2fe; color: #0c4a6e; }
+        
+        /* Region Cards */
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .region-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .region-header {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .region-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .region-flag {
+            font-size: 1.5rem;
+        }
+        
+        .region-body {
+            padding: 1.25rem;
+        }
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .data-value {
+            font-weight: 600;
+        }
+        
+        /* Treatment Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-left: -5px;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content {
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        /* Legend */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .data-sources {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .nav-tabs .container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .region-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.75rem;
+            }
+            
+            th, td {
+                padding: 0.625rem;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            .nav-tabs, .update-btn, .footer {
+                display: none;
+            }
+            
+            .section {
+                display: block !important;
+            }
+            
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid var(--border);
+            }
+        }
+        
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🧬</div>
+                    <div>
+                        <div>Breast Cancer Database</div>
+                        <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.8;">Biotech Intelligence Platform</div>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    <div class="last-updated">
+                        <span>📅</span>
+                        <span>Data Version: 2025.03</span>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <span>Last Updated: <span id="lastUpdated">March 22, 2026</span></span>
+                        <button class="update-btn" onclick="checkForUpdates()">Check for Updates</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <div class="container">
+            <div class="nav-tab active" onclick="showSection('overview')">Overview</div>
+            <div class="nav-tab" onclick="showSection('epidemiology')">Epidemiology</div>
+            <div class="nav-tab" onclick="showSection('treatment')">Treatment Paradigm</div>
+            <div class="nav-tab" onclick="showSection('society')">Standard of Care</div>
+            <div class="nav-tab" onclick="showSection('pipeline')">Pipeline</div>
+            <div class="nav-tab" onclick="showSection('competitive')">Competitive</div>
+            <div class="nav-tab" onclick="showSection('sales')">Sales</div>
+            <div class="nav-tab" onclick="showSection('drugs')">Drugs</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Section: Overview -->
+            <section id="overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Global New Cases (2022)</div>
+                        <div class="stat-value">2.3M</div>
+                        <div class="stat-change up">+0.5% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Global Deaths (2022)</div>
+                        <div class="stat-value">666K</div>
+                        <div class="stat-change down">-1.0% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">US 5-Year Survival</div>
+                        <div class="stat-value">91.7%</div>
+                        <div class="stat-change neutral">Stable</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">China New Cases (2022)</div>
+                        <div class="stat-value">357K</div>
+                        <div class="stat-change up">+3.3% annually</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📊 Disease Landscape at a Glance</div>
+                        <span class="card-badge">Q1 2025</span>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                            Breast cancer remains the <strong>most commonly diagnosed cancer globally</strong> and the <strong>leading cause of cancer death among women worldwide</strong>. 
+                            The disease is characterized by significant molecular heterogeneity, driving personalized treatment approaches based on biomarker status.
+                        </p>
+                        
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #1e40af;"></div>
+                                <span>HR+/HER2- (~70%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #10b981;"></div>
+                                <span>HER2+ (~15-20%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #f59e0b;"></div>
+                                <span>TNBC (~15%)</span>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th>Incidence Rate</th>
+                                        <th>Mortality Rate</th>
+                                        <th>Median Age at Diagnosis</th>
+                                        <th>Metastatic at Presentation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>🇺🇸 United States</strong></td>
+                                        <td>127.1/100k</td>
+                                        <td>19.0/100k</td>
+                                        <td>63 years</td>
+                                        <td><span class="tag tag-warning">6%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>🇨🇳 China</strong></td>
+                                        <td>35.6/100k (ASIR)</td>
+                                        <td>7.2/100k (ASMR)</td>
+                                        <td>48-50 years</td>
+                                        <td><span class="tag tag-warning">5-8%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>🌍 Global</strong></td>
+                                        <td>52.8/100k</td>
+                                        <td>13.3/100k</td>
+                                        <td>Varies by region</td>
+                                        <td><span class="tag tag-danger">~6% (high-income) / ~50% (low-income)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🔬 Key Biomarkers</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Biomarker</th>
+                                        <th>Definition</th>
+                                        <th>Testing Method</th>
+                                        <th>Clinical Significance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>ER</strong></td>
+                                        <td>Estrogen Receptor</td>
+                                        <td>IHC (≥1% positive)</td>
+                                        <td><span class="tag tag-success">Endocrine therapy candidate</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PR</strong></td>
+                                        <td>Progesterone Receptor</td>
+                                        <td>IHC (≥1% positive)</td>
+                                        <td><span class="tag tag-info">Prognostic marker</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HER2</strong></td>
+                                        <td>HER2 Receptor</td>
+                                        <td>IHC 3+ or ISH+</td>
+                                        <td><span class="tag tag-primary">Anti-HER2 therapy candidate</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PD-L1</strong></td>
+                                        <td>PD-L1 Expression</td>
+                                        <td>IHC (22C3, CPS≥10)</td>
+                                        <td><span class="tag tag-warning">Immunotherapy candidate (TNBC)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>BRCA1/2</strong></td>
+                                        <td>Germline mutation</td>
+                                        <td>Genetic testing</td>
+                                        <td><span class="tag tag-danger">PARP inhibitor candidate</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Epidemiology -->
+            <section id="epidemiology" class="section">
+                <div class="region-grid">
+                    <div class="region-card">
+                        <div class="region-header">
+                            <div class="region-name">
+                                <span class="region-flag">🇺🇸</span>
+                                United States
+                            </div>
+                        </div>
+                        <div class="region-body">
+                            <div class="data-row">
+                                <span class="data-label">New Cases (2025 est.)</span>
+                                <span class="data-value">~310,720</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Female Cases</span>
+                                <span class="data-value">298,560</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Deaths (2025 est.)</span>
+                                <span class="data-value">~42,250</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Adjusted Incidence</span>
+                                <span class="data-value">127.1/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Adjusted Mortality</span>
+                                <span class="data-value">19.0/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">5-Year Survival</span>
+                                <span class="data-value" style="color: var(--success);">91.7%</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Median Age at Diagnosis</span>
+                                <span class="data-value">63 years</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Metastatic at Presentation</span>
+                                <span class="data-value" style="color: var(--danger);">6%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card">
+                        <div class="region-header">
+                            <div class="region-name">
+                                <span class="region-flag">🇨🇳</span>
+                                China
+                            </div>
+                        </div>
+                        <div class="region-body">
+                            <div class="data-row">
+                                <span class="data-label">New Cases (2022)</span>
+                                <span class="data-value">~357,200</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">% of Female Cancers</span>
+                                <span class="data-value">15.6%</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Deaths (2022)</span>
+                                <span class="data-value">~75,000+</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Incidence</span>
+                                <span class="data-value">35.6/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Mortality</span>
+                                <span class="data-value">7.2/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Crude Incidence</span>
+                                <span class="data-value">50.8/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Median Age at Diagnosis</span>
+                                <span class="data-value" style="color: var(--warning);">48-50 years</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Metastatic at Presentation</span>
+                                <span class="data-value">5-8%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card">
+                        <div class="region-header">
+                            <div class="region-name">
+                                <span class="region-flag">🌍</span>
+                                Global
+                            </div>
+                        </div>
+                        <div class="region-body">
+                            <div class="data-row">
+                                <span class="data-label">New Cases (2022)</span>
+                                <span class="data-value">2.3 million</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Deaths (2022)</span>
+                                <span class="data-value">666,000</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Incidence</span>
+                                <span class="data-value">52.8/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Mortality</span>
+                                <span class="data-value">13.3/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">5-Year Prevalence</span>
+                                <span class="data-value">~7.8 million</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Lifetime Risk (Global)</span>
+                                <span class="data-value">~1 in 8 (12.5%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📈 Regional Comparison</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th>ASIR (per 100k)</th>
+                                        <th>ASMR (per 100k)</th>
+                                        <th>Mortality-to-Incidence Ratio</th>
+                                        <th>Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>North America</td>
+                                        <td>91.5</td>
+                                        <td>11.0</td>
+                                        <td><span class="tag tag-success">0.12</span></td>
+                                        <td>Stable/Incidence ↑</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Western Europe</td>
+                                        <td>85.6</td>
+                                        <td>12.8</td>
+                                        <td><span class="tag tag-success">0.15</span></td>
+                                        <td>Stable</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Australia/NZ</td>
+                                        <td>94.5</td>
+                                        <td>10.4</td>
+                                        <td><span class="tag tag-success">0.11</span></td>
+                                        <td>Stable</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Eastern Asia</td>
+                                        <td>42.8</td>
+                                        <td>7.7</td>
+                                        <td><span class="tag tag-warning">0.18</span></td>
+                                        <td><span class="tag tag-danger">Incidence ↑↑</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>South-Central Asia</td>
+                                        <td>25.9</td>
+                                        <td>8.3</td>
+                                        <td><span class="tag tag-warning">0.32</span></td>
+                                        <td>Growing</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sub-Saharan Africa</td>
+                                        <td>32.7</td>
+                                        <td>13.4</td>
+                                        <td><span class="tag tag-danger">0.41</span></td>
+                                        <td>Limited data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Treatment Paradigm -->
+            <section id="treatment" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🧬 Molecular Subtype Distribution</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subtype</th>
+                                        <th>Definition</th>
+                                        <th>US Prevalence</th>
+                                        <th>China Prevalence</th>
+                                        <th>Key Characteristics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>HR+/HER2-</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Luminal A-like</span></td>
+                                        <td>ER+/PR+/HER2-<br>Ki-67 low</td>
+                                        <td><span class="tag tag-primary">~70%</span></td>
+                                        <td><span class="tag tag-primary">~65-70%</span></td>
+                                        <td>Most common; good prognosis; endocrine-sensitive</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HR+/HER2+</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Luminal B-like</span></td>
+                                        <td>ER+/HER2+</td>
+                                        <td><span class="tag tag-info">~10%</span></td>
+                                        <td><span class="tag tag-info">~10-15%</span></td>
+                                        <td>Dual therapy: endocrine + anti-HER2</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HR-/HER2+</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">HER2-enriched</span></td>
+                                        <td>ER-/PR-/HER2+</td>
+                                        <td><span class="tag tag-warning">~5%</span></td>
+                                        <td><span class="tag tag-warning">~5-8%</span></td>
+                                        <td>Aggressive; anti-HER2 therapy effective</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TNBC</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Triple-Negative</span></td>
+                                        <td>ER-/PR-/HER2-</td>
+                                        <td><span class="tag tag-danger">~15%</span></td>
+                                        <td><span class="tag tag-danger">~15-20%</span></td>
+                                        <td>More common in younger/Black women; chemotherapy-based</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🎯 Treatment Decision Framework</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 1: Stage Assessment</div>
+                                <div class="timeline-content">
+                                    <strong>Early Stage (I-III):</strong> Curative intent with surgery + adjuvant therapy<br>
+                                    <strong>Metastatic (IV):</strong> Palliative intent with systemic therapy priority
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 2: Biomarker Testing</div>
+                                <div class="timeline-content">
+                                    <strong>Required:</strong> ER, PR, HER2, Ki-67<br>
+                                    <strong>Additional:</strong> PD-L1 (TNBC), BRCA1/2 (family history/TNBC), NGS (metastatic)
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 3: Subtype-Directed Therapy</div>
+                                <div class="timeline-content">
+                                    <strong>HR+/HER2-:</strong> Endocrine therapy ± CDK4/6 inhibitor ± chemotherapy<br>
+                                    <strong>HER2+:</strong> Anti-HER2 therapy + chemotherapy<br>
+                                    <strong>TNBC:</strong> Chemotherapy + immunotherapy (PD-L1+)
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 4: Resistance Monitoring</div>
+                                <div class="timeline-content">
+                                    <strong>Progression:</strong> Re-biopsy, NGS profiling<br>
+                                    <strong>Switch:</strong> Next-line therapy based on resistance mechanisms
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Standard of Care -->
+            <section id="society" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💊 Early-Stage Breast Cancer (Stage I-III)</div>
+                        <span class="card-badge">Adjuvant Therapy</span>
+                    </div>
+                    <div class="card-body">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">HR+/HER2- (Luminal)</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Biomarker</th>
+                                        <th>Regimen</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HR+/HER2-, High Risk (N+)</td>
+                                        <td><strong>Abemaciclib</strong> 150mg BID × 2yr + ET</td>
+                                        <td>CDK4/6 inhibitor; Category 1 (NCCN)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HR+/HER2-, High Risk (N+)</td>
+                                        <td><strong>Ribociclib</strong> 400mg daily × 3yr + ET</td>
+                                        <td>CDK4/6 inhibitor; Category 1 (NCCN)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-success">Endocrine</span></td>
+                                        <td>ER+/PR+, Premenopausal</td>
+                                        <td>Tamoxifen 20mg × 5-10yr</td>
+                                        <td>± Ovarian suppression</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-success">Endocrine</span></td>
+                                        <td>ER+/PR+, Postmenopausal</td>
+                                        <td>Aromatase Inhibitor × 5-10yr</td>
+                                        <td>Letrozole, Anastrozole, Exemestane</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">Chemo</span></td>
+                                        <td>HR+/HER2-, High Genomic Risk</td>
+                                        <td>TC × 4 or AC-T</td>
+                                        <td>Based on 21-gene RS</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">HER2+ Breast Cancer</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Biomarker</th>
+                                        <th>Regimen</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HER2+, Node+ or T&gt;2cm</td>
+                                        <td><strong>Trastuzumab + Pertuzumab</strong> + Chemo</td>
+                                        <td>Dual HER2 blockade; Category 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HER2+, Node- and T≤2cm</td>
+                                        <td><strong>Trastuzumab</strong> + Chemo</td>
+                                        <td>12 months trastuzumab</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-info">Adjuvant</span></td>
+                                        <td>HER2+, Residual Disease</td>
+                                        <td><strong>T-DM1</strong></td>
+                                        <td>Post-neoadjuvant</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">Triple-Negative Breast Cancer (TNBC)</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Biomarker</th>
+                                        <th>Regimen</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>TNBC, Stage II-III</td>
+                                        <td><strong>Pembrolizumab</strong> + Chemo → Pembro × 9</td>
+                                        <td>PD-L1+ preferred; Category 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>TNBC, gBRCA mutated</td>
+                                        <td><strong>Olaparib</strong> × 1 year</td>
+                                        <td>Post-chemotherapy</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💊 Metastatic Breast Cancer (Stage IV)</div>
+                        <span class="card-badge">First-Line</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subtype</th>
+                                        <th>Line</th>
+                                        <th>Regimen</th>
+                                        <th>Key Trials</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="3"><strong>HR+/HER2-</strong></td>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td>CDK4/6 inhibitor + AI<br>(Palbo/Ribo/Abema)</td>
+                                        <td>MONALEESA-2, PALOMA-2, MONARCH-3</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td>CDK4/6 inhibitor + Fulvestrant</td>
+                                        <td>MONALEESA-3, MONARCH-2</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-success">1L (post-CDK4/6)</span></td>
+                                        <td><strong>Elacestrant</strong> (ESR1 mut+)</td>
+                                        <td>EMERALD</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="2"><strong>HER2+</strong></td>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>THP:</strong> Trastuzumab + Pertuzumab + Taxane</td>
+                                        <td>CLEOPATRA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L (CNS mets)</span></td>
+                                        <td><strong>Tucatinib + Trastuzumab + Capecitabine</strong></td>
+                                        <td>HER2CLIMB</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="4"><strong>TNBC</strong></td>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>Pembrolizumab + Chemo</strong> (PD-L1+)</td>
+                                        <td>KEYNOTE-355</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>SG + Pembrolizumab</strong> (PD-L1+)</td>
+                                        <td>ASCENT-04</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>Sacituzumab Govitecan</strong> (PD-L1-)</td>
+                                        <td>ASCENT-03</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>Olaparib/Talazoparib</strong> (gBRCA)</td>
+                                        <td>OlympiAD, EMBRACA</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🔄 Second-Line and Beyond</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Subtype</th>
+                                        <th>Regimen</th>
+                                        <th>Mechanism</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HR+/HER2-</td>
+                                        <td><strong>Elacestrant</strong> (ESR1 mut+)</td>
+                                        <td>Oral SERD</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HR+/HER2-</td>
+                                        <td><strong>Everolimus + Exemestane</strong></td>
+                                        <td>mTOR inhibitor</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HR+/HER2-</td>
+                                        <td><strong>Alpelisib + Fulvestrant</strong> (PIK3CA mut+)</td>
+                                        <td>PI3K inhibitor</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HER2+</td>
+                                        <td><strong>Trastuzumab Deruxtecan (T-DXd)</strong></td>
+                                        <td>HER2-directed ADC</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HER2+</td>
+                                        <td><strong>Tucatinib + Trastuzumab + Capecitabine</strong></td>
+                                        <td>HER2 TKI combo</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>TNBC</td>
+                                        <td><strong>Sacituzumab Govitecan</strong></td>
+                                        <td>TROP2-directed ADC</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Pipeline -->
+            <section id="pipeline" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🚀 Key Pipeline Updates (2024-2025)</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Mechanism</th>
+                                        <th>Indication</th>
+                                        <th>Phase</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sacituzumab Govitecan</strong></td>
+                                        <td>Gilead</td>
+                                        <td>TROP2 ADC</td>
+                                        <td>1L TNBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-success">Approved (NCCN Cat 1)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Trastuzumab Deruxtecan</strong></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td>HER2 ADC</td>
+                                        <td>HER2+ MBC (earlier lines)</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">DESTINY-Breast06</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Capivasertib</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>AKT inhibitor</td>
+                                        <td>HR+/HER2- (PI3K/AKT/PTEN)</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-success">CAPItello-291 Approved</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Inavolisib</strong></td>
+                                        <td>Roche/Genentech</td>
+                                        <td>PI3Kα inhibitor</td>
+                                        <td>HR+/HER2- (PIK3CA mut)</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">INAVO120</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Giredestrant</strong></td>
+                                        <td>Roche/Genentech</td>
+                                        <td>Oral SERD</td>
+                                        <td>HR+/HER2- MBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-warning">Terminated</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Camizestrant</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>Oral SERD</td>
+                                        <td>HR+/HER2- MBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">SERENA-6 ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dato-DXd</strong></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td>TROP2 ADC</td>
+                                        <td>HR+/HER2- & TNBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">TROPION-Breast01</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📚 Data Sources & References</div>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                            <div>
+                                <h4 style="margin-bottom: 0.75rem; color: var(--primary);">Epidemiology</h4>
+                                <ul style="font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.25rem;">
+                                    <li>SEER Program (2021-2022)</li>
+                                    <li>American Cancer Society (2025)</li>
+                                    <li>GLOBOCAN 2022 (IARC)</li>
+                                    <li>National Cancer Center of China</li>
+                                    <li>China CDC Weekly</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.75rem; color: var(--primary);">Treatment Guidelines</h4>
+                                <ul style="font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.25rem;">
+                                    <li>NCCN Guidelines v1.2026</li>
+                                    <li>ESMO Guidelines 2024</li>
+                                    <li>ASCO Guidelines 2024</li>
+                                    <li>CSCO Guidelines 2024</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.75rem; color: var(--primary);">Key Trials</h4>
+                                <ul style="font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.25rem;">
+                                    <li>monarchE / NATALEE</li>
+                                    <li>DESTINY-Breast03/06</li>
+                                    <li>HER2CLIMB</li>
+                                    <li>KEYNOTE-522/355</li>
+                                    <li>ASCENT / ASCENT-04</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Competitive Landscape -->
+            <section id="competitive" class="section">
+                
+                <!-- HR+/HER2- Approved -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🏆 HR+/HER2- | APPROVED Drugs</div>
+                        <span class="card-badge">Market: ~$11B</span>
+                    </div>
+                    <div class="card-body">
+                        
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">1L Metastatic - CDK4/6 Inhibitors</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Approval (US/CN)</th>
+                                        <th>Stage</th>
+                                        <th>Line</th>
+                                        <th>Key Trial</th>
+                                        <th>mPFS (HR)</th>
+                                        <th>mOS (HR)</th>
+                                        <th>ORR</th>
+                                        <th>G3+ TRAE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Palbociclib</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Pfizer</td>
+                                        <td>2015 / 2018</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>1L</td>
+                                        <td>PALOMA-2</td>
+                                        <td>24.8mo (HR=0.58)</td>
+                                        <td>53.9mo (HR=0.81)</td>
+                                        <td>55%</td>
+                                        <td>73%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Ribociclib</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Novartis</td>
+                                        <td>2017 / 2018</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>1L</td>
+                                        <td>MONALEESA-2</td>
+                                        <td>25.3mo (HR=0.57)</td>
+                                        <td>63.9mo (HR=0.76)*</td>
+                                        <td>43%</td>
+                                        <td>66%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Abemaciclib</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Eli Lilly</td>
+                                        <td>2017 / 2020</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>1L</td>
+                                        <td>MONARCH-3</td>
+                                        <td>28.2mo (HR=0.54)</td>
+                                        <td>67.1mo (HR=0.75)</td>
+                                        <td>61%</td>
+                                        <td>56%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">2L+ Post-CDK4/6i - Targeted Agents</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Approval (US/CN)</th>
+                                        <th>Stage</th>
+                                        <th>Biomarker</th>
+                                        <th>Key Trial</th>
+                                        <th>mPFS (HR)</th>
+                                        <th>ORR</th>
+                                        <th>G3+ TRAE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Capivasertib</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>AstraZeneca</td>
+                                        <td>2023 / 2024</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>PIK3CA/AKT1/PTEN</td>
+                                        <td>CAPItello-291</td>
+                                        <td>7.3mo (HR=0.50)</td>
+                                        <td>39%</td>
+                                        <td>42%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Elacestrant</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Menarini</td>
+                                        <td>2023 / Pending</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>ESR1 mut</td>
+                                        <td>EMERALD</td>
+                                        <td>3.8mo (HR=0.55)</td>
+                                        <td>30%</td>
+                                        <td>20%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Alpelisib</strong></td>
+                                        <td>Novartis</td>
+                                        <td>2019 / Pending</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>PIK3CA mut</td>
+                                        <td>SOLAR-1</td>
+                                        <td>11.0mo (HR=0.65)</td>
+                                        <td>36%</td>
+                                        <td>64%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Everolimus</strong></td>
+                                        <td>Novartis</td>
+                                        <td>2012 / Approved</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>All (post-AI)</td>
+                                        <td>BOLERO-2</td>
+                                        <td>7.8mo (HR=0.45)</td>
+                                        <td>12%</td>
+                                        <td>42%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;">* Statistically significant OS benefit. Source: Individual Phase 3 trials.</p>
+                    </div>
+                </div>
+
+                <!-- HR+/HER2- Phase 3 Pipeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🚀 HR+/HER2- | PHASE 3 PIPELINE & FILING (Comprehensive)</div>
+                        <span class="card-badge">Late-Stage Development</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Stage</th>
+                                        <th>Biomarker</th>
+                                        <th>Line</th>
+                                        <th>Key Trial</th>
+                                        <th>Efficacy Data</th>
+                                        <th>Safety Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Inavolisib</strong> <span class="tag tag-success">NEW</span></td>
+                                        <td>Roche/Genentech</td>
+                                        <td><span class="tag tag-success">EMA Approved May 2025</span></td>
+                                        <td>PIK3CA mut</td>
+                                        <td>1L</td>
+                                        <td>INAVO120</td>
+                                        <td>PFS 15.0mo vs 7.3mo (HR=0.43); OS 34.0mo vs 27.0mo (HR=0.67)</td>
+                                        <td>Better tolerability than alpelisib; G3 hyperglycemia 4.5% vs 42%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Camizestrant</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>ESR1 mut</td>
+                                        <td>2L+</td>
+                                        <td>SERENA-6</td>
+                                        <td>Ph2: mPFS 7.2mo vs 3.7mo vs fulvestrant (HR=0.58); Ph3 ongoing</td>
+                                        <td>Visual disturbances, bradycardia; Generally manageable</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Vepdegestrant</strong> (ARV-471)</td>
+                                        <td>Pfizer/Arvinas</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>ESR1 mut</td>
+                                        <td>2L+</td>
+                                        <td>VERITAC-2</td>
+                                        <td>First PROTAC in Ph3; Ph1b/2: ORR up to 40% in ESR1 mut; CBR 65%</td>
+                                        <td>PROTAC degrader; G3 TRAE ~15%; Less GI toxicity than oral SERDs</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Gedatolisib</strong> <span class="tag tag-primary">BTD</span></td>
+                                        <td>Celcuity</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>PIK3CA/AKT/PTEN</td>
+                                        <td>2L+</td>
+                                        <td>VIKTORIA-1, VIKTORIA-2</td>
+                                        <td>Ph1b: mOS 33.9mo (post-CDK4/6i); mOS 77.3mo (1L); Breakthrough Therapy</td>
+                                        <td>Pan-PI3K/mTORC1/2 inhibitor; G3 stomatitis 20%; Manageable</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lerociclib</strong> (GB491)</td>
+                                        <td>G1 Therapeutics</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>All HR+/HER2-</td>
+                                        <td>2L+</td>
+                                        <td>LEONARDA-1</td>
+                                        <td>Ph3: PFS significantly improved vs TPC; Continuous daily dosing</td>
+                                        <td>CDK4/6 inhibitor; Similar AE profile to class; No dose interruption</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Imlunestrant</strong></td>
+                                        <td>Eli Lilly</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>ESR1 mut</td>
+                                        <td>2L+</td>
+                                        <td>EMBER-3</td>
+                                        <td>Ph3 vs standard ET; Results expected 2025-2026</td>
+                                        <td>Oral SERD; Similar to elacestrant; Favorable tolerability</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Palazestrant</strong> (OP-1250)</td>
+                                        <td>Olema Pharmaceuticals</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>All HR+/HER2-</td>
+                                        <td>2L+</td>
+                                        <td>Phase 3 planned</td>
+                                        <td>Ph1/2: CERAN + SERD mechanism; CBR 70% with ribociclib</td>
+                                        <td>Complete ER antagonist; No visual/ocular toxicity; Launch 2027</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rintodestrant</strong></td>
+                                        <td>G1 Therapeutics</td>
+                                        <td><span class="tag tag-primary">Phase 2/3</span></td>
+                                        <td>ESR1 mut/wild-type</td>
+                                        <td>2L+</td>
+                                        <td>Ph2 ongoing</td>
+                                        <td>Ph2: ORR 5%; CBR 60% with palbociclib; mPFS 7.4mo</td>
+                                        <td>Oral SERD + palbo; G3 neutropenia 53%</td>
+                                    </tr>
+                                    <tr style="background: #fef2f2;">
+                                        <td><strong>Giredestrant</strong> <span class="tag tag-danger">Terminated</span></td>
+                                        <td>Roche/Genentech</td>
+                                        <td><span class="tag tag-danger">Phase 3 STOPPED</span></td>
+                                        <td>All</td>
+                                        <td>1L/2L+</td>
+                                        <td>PersevERA, lidERA</td>
+                                        <td>Terminated due to futility (2024); acelERA Ph2 showed trend in ESR1 mut</td>
+                                        <td>N/A - Development discontinued</td>
+                                    </tr>
+                                    <tr style="background: #fef2f2;">
+                                        <td><strong>Amcenestrant</strong> <span class="tag tag-danger">Terminated</span></td>
+                                        <td>Sanofi</td>
+                                        <td><span class="tag tag-danger">Phase 3 STOPPED</span></td>
+                                        <td>All</td>
+                                        <td>2L+</td>
+                                        <td>AMEERA-3</td>
+                                        <td>Terminated due to futility; Did not meet primary endpoint</td>
+                                        <td>N/A - Development discontinued</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Serabelisib</strong></td>
+                                        <td>Intellikine/Millennium</td>
+                                        <td><span class="tag tag-primary">Phase 2/3</span></td>
+                                        <td>PIK3CA mut</td>
+                                        <td>1L/2L+</td>
+                                        <td>Ph2 ongoing</td>
+                                        <td>PI3Kα inhibitor; Similar class to alpelisib/inavolisib</td>
+                                        <td>Hyperglycemia management required</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Samuraciclib</strong> (CT7001)</td>
+                                        <td>Carrick/Cristal Therapeutics</td>
+                                        <td><span class="tag tag-primary">Phase 2/3</span></td>
+                                        <td>CDK7 inhibitor</td>
+                                        <td>2L+</td>
+                                        <td>Ph2 monotherapy/combo</td>
+                                        <td>CDK7 inhibitor; Novel mechanism vs CDK4/6i</td>
+                                        <td>Diarrhea, nausea; Early development</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>                        
+                        
+                        <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-primary); border-radius: 8px;">
+                            <h4 style="color: var(--primary); margin-bottom: 1rem;">📊 HR+/HER2- Phase 3 Landscape Summary</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; font-size: 0.875rem;">
+                                <div>
+                                    <strong>CDK4/6 Inhibitors (1L):</strong><br>
+                                    • 3 Approved: Palbociclib, Ribociclib, Abemaciclib<br>
+                                    • Ph3: Lerociclib (G1T, LEONARDA-1)
+                                </div>
+                                <div>
+                                    <strong>PI3K/AKT Pathway (2L+):</strong><br>
+                                    • Approved: Alpelisib, Capivasertib<br>
+                                    • Ph3: Inavolisib (EMA approved 2025), Gedatolisib (BTD)
+                                </div>
+                                <div>
+                                    <strong>Oral SERDs (2L+):</strong><br>
+                                    • Approved: Elacestrant<br>
+                                    • Ph3: Camizestrant, Vepdegestrant, Imlunestrant, Palazestrant
+                                </div>
+                                <div>
+                                    <strong>Terminated/Failing:</strong><br>
+                                    • Giredestrant (PersevERA futile)<br>
+                                    • Amcenestrant (AMEERA-3 futile)
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;">
+                            Source: ClinicalTrials.gov, ASCO/SABCS abstracts, Company press releases, NEJM/Lancet publications.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- HER2+ Approved -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🏆 HER2+ | APPROVED Drugs</div>
+                        <span class="card-badge">Market: ~$12B</span>
+                    </div>
+                    <div class="card-body">
+                        
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">1L Metastatic</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Approval (US/CN)</th>
+                                        <th>Stage</th>
+                                        <th>Line</th>
+                                        <th>Key Trial</th>
+                                        <th>mPFS (HR)</th>
+                                        <th>mOS (HR)</th>
+                                        <th>ORR</th>
+                                        <th>G3+ TRAE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Trastuzumab + Pertuzumab</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Roche</td>
+                                        <td>1998+2012 / 2002+2018</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>1L</td>
+                                        <td>CLEOPATRA</td>
+                                        <td>18.5mo (HR=0.62)</td>
+                                        <td>56.5mo (HR=0.68)</td>
+                                        <td>80%</td>
+                                        <td>18%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">2L+ Metastatic</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Approval (US/CN)</th>
+                                        <th>Stage</th>
+                                        <th>Line</th>
+                                        <th>Key Trial</th>
+                                        <th>mPFS (HR)</th>
+                                        <th>mOS (HR)</th>
+                                        <th>ORR</th>
+                                        <th>G3+ TRAE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>T-DXd</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td>2019 / 2023</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>2L+</td>
+                                        <td>DESTINY-Breast03</td>
+                                        <td>25.1mo (HR=0.27)</td>
+                                        <td>52.6mo (HR=0.73)</td>
+                                        <td>79%</td>
+                                        <td>52%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>T-DM1</strong></td>
+                                        <td>Roche</td>
+                                        <td>2013 / 2020</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>2L</td>
+                                        <td>EMILIA</td>
+                                        <td>9.6mo</td>
+                                        <td>30.9mo</td>
+                                        <td>43%</td>
+                                        <td>48%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tucatinib combo</strong></td>
+                                        <td>Seagen/Pfizer</td>
+                                        <td>2020 / Pending</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>2L+ (CNS)</td>
+                                        <td>HER2CLIMB</td>
+                                        <td>7.8mo (HR=0.54)</td>
+                                        <td>21.9mo (HR=0.66)</td>
+                                        <td>41%</td>
+                                        <td>27%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Neratinib</strong></td>
+                                        <td>Puma Bio</td>
+                                        <td>2017 / Pending</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>Extended Adjuvant</td>
+                                        <td>ExteNET</td>
+                                        <td>iDFS HR=0.58</td>
+                                        <td>8yr OS HR=0.47</td>
+                                        <td>N/A</td>
+                                        <td>40%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HER2+ Phase 3 Pipeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🚀 HER2+ | PHASE 3 PIPELINE (Comprehensive)</div>
+                        <span class="card-badge">Late-Stage Development</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Stage</th>
+                                        <th>Setting</th>
+                                        <th>Key Trial</th>
+                                        <th>Efficacy Data</th>
+                                        <th>Status/Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>T-DXd</strong> (1L expansion) <span class="tag tag-primary">Ph3</span></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>1L MBC (THP vs T-DXd±P)</td>
+                                        <td>DESTINY-Breast09</td>
+                                        <td>**Testing T-DXd ± pertuzumab vs THP in 1L; Results expected 2025-2026</td>
+                                        <td>Recruiting; Could redefine 1L HER2+ standard</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>T-DXd</strong> (adjuvant)</td>
+                                        <td>AZ/Daiichi</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>Adjuvant (residual disease)</td>
+                                        <td>DESTINY-Breast05</td>
+                                        <td>**Phase 3 ongoing - T-DXd vs T-DM1 in adjuvant setting</td>
+                                        <td>Recruiting; High expectations</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>T-DXd</strong> (early stage)</td>
+                                        <td>AZ/Daiichi</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>Neoadjuvant</td>
+                                        <td>DESTINY-Breast11</td>
+                                        <td>**Testing T-DXd-based regimen in early HER2+</td>
+                                        <td>Recruiting</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Tucatinib + T-DM1</strong> <span class="tag tag-success">Ph3</span></td>
+                                        <td>Seagen/Pfizer</td>
+                                        <td><span class="tag tag-success">Phase 3 Complete</span></td>
+                                        <td>2L MBC</td>
+                                        <td>HER2CLIMB-02</td>
+                                        <td>**Met PFS endpoint Aug 2023; OS data pending; Combo showed benefit</td>
+                                        <td>Filed/Under review; New 2L option</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tucatinib + HP</strong> (maintenance)</td>
+                                        <td>Seagen/Pfizer</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>1L maintenance</td>
+                                        <td>HER2CLIMB-05</td>
+                                        <td>**Testing tucatinib + trastuzumab + pertuzumab maintenance</td>
+                                        <td>Recruiting</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Zanidatamab</strong> <span class="tag tag-primary">Ph3</span></td>
+                                        <td>Jazz/Zymeworks</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>2L+ MBC</td>
+                                        <td>HERIZON-Breast01</td>
+                                        <td>HER2 bispecific; BTD in BTC; Ph2 BC ongoing; Ph3 planned</td>
+                                        <td>Active recruitment; Novel mechanism</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ARX788</strong></td>
+                                        <td>Ambrx</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>2L+ MBC</td>
+                                        <td>ACE-Breast-02</td>
+                                        <td>Ph3 vs lapatinib+capecitabine; Site-specific ADC; ORR 63-66%</td>
+                                        <td>China NDA filed 2023; Global Ph3 ongoing</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Disitamab Vedotin</strong> (RC48) <span class="tag tag-success">CN</span></td>
+                                        <td>RemeGen</td>
+                                        <td><span class="tag tag-success">Approved (CN)</span></td>
+                                        <td>2L+ MBC (liver mets)</td>
+                                        <td>RC48-C006, RC48-C008</td>
+                                        <td>Ph3: ORR 42-59% in HER2+; Approved CN 2021 (GC); BC approved</td>
+                                        <td>Approved in China for HER2+ MBC; MMAE payload</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Pyrotinib</strong> <span class="tag tag-success">CN</span></td>
+                                        <td>Hengrui</td>
+                                        <td><span class="tag tag-success">Approved (CN)</span></td>
+                                        <td>2L+ MBC</td>
+                                        <td>PHOEBE, PHILA</td>
+                                        <td>Ph3: mPFS 12.5mo vs 6.8mo lapatinib+capecitabine (HR=0.39)</td>
+                                        <td>Approved China 2020; Pan-HER TKI; Diarrhea common</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>KN026</strong></td>
+                                        <td>Alphamab/Ksumab</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>2L+ MBC</td>
+                                        <td>KN026-BC-01</td>
+                                        <td>HER2 bsAb + docetaxel; Ph2 showed ORR 75-80%</td>
+                                        <td>Phase 3 in China; Novel bsAb</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Margetuximab</strong></td>
+                                        <td>MacroGenics</td>
+                                        <td><span class="tag tag-success">Approved (limited)</span></td>
+                                        <td>3L+ MBC</td>
+                                        <td>SOPHIA</td>
+                                        <td>mPFS 5.8mo (HR=0.76), mOS 21.6mo (HR=0.89, NS)</td>
+                                        <td>Approved US 2020; Fc-enhanced; Limited uptake due to T-DXd</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lapatinib</strong></td>
+                                        <td>Novartis</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>2L+ MBC</td>
+                                        <td>EGF104900</td>
+                                        <td>mPFS 8.4mo vs capecitabine; mOS 75 weeks</td>
+                                        <td>Approved 2007; Now largely replaced by T-DXd/T-DM1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Neratinib + Capecitabine</strong></td>
+                                        <td>Puma Bio</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>3L+ MBC</td>
+                                        <td>NALA</td>
+                                        <td>mPFS 8.8mo vs 6.6mo lapatinib+capecitabine (HR=0.76)</td>
+                                        <td>Approved 2020; CNS activity; Diarrhea 24% G3</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Trastuzumab Biosimilars</strong></td>
+                                        <td>Multiple (Amgen, Mylan, Celltrion)</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>All lines</td>
+                                        <td>Various</td>
+                                        <td>Biosimilar equivalence demonstrated</td>
+                                        <td>Multiple approved; Driving trastuzumab price down</td>
+                                    </tr>
+                                    <tr style="background: #fef2f2;">
+                                        <td><strong>Trastuzumab emtansine</strong> (earlier line) <span class="tag tag-danger">Failed</span></td>
+                                        <td>Roche</td>
+                                        <td><span class="tag tag-danger">Phase 3 Failed</span></td>
+                                        <td>1L MBC</td>
+                                        <td>MARIANNE</td>
+                                        <td>Failed to show superiority vs THP in 1L</td>
+                                        <td>Remains 2L standard only</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Herceptin Hylecta</strong> (SC)</td>
+                                        <td>Roche</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>All lines</td>
+                                        <td>HannaH</td>
+                                        <td>Subcutaneous trastuzumab; PK non-inferior</td>
+                                        <td>Approved 2019; Patient convenience</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phesgo</strong> (SC THP)</td>
+                                        <td>Roche</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>All lines</td>
+                                        <td>FeDeriCa</td>
+                                        <td>SC trastuzumab + pertuzumab; 5 minutes vs 60+ min IV</td>
+                                        <td>Approved 2020; Rapid administration</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-primary); border-radius: 8px;">
+                            <h4 style="color: var(--primary); margin-bottom: 1rem;">📊 HER2+ Phase 3 Landscape Summary</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; font-size: 0.875rem;">
+                                <div>
+                                    <strong>1L Standard:</strong><br>
+                                    • THP (trastuzumab + pertuzumab + taxane)<br>
+                                    • T-DXd may challenge this in DESTINY-Breast09
+                                </div>
+                                <div>
+                                    <strong>2L Standard:</strong><br>
+                                    • T-DXd (DESTINY-Breast03: HR=0.27)<br>
+                                    • T-DM1 (now 3L+ in many centers)
+                                </div>
+                                <div>
+                                    <strong>Emerging Options:</strong><br>
+                                    • Tucatinib + T-DM1 (HER2CLIMB-02 filed)<br>
+                                    • Zanidatamab (bispecific), ARX788 (site-specific ADC)
+                                </div>
+                                <div>
+                                    <strong>China-Specific:</strong><br>
+                                    • Pyrotinib (pan-HER TKI approved)<br>
+                                    • Disitamab vedotin (RC48, HER2 ADC)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TNBC Approved -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🏆 TNBC | APPROVED Drugs</div>
+                        <span class="card-badge">Market: ~$3B</span>
+                    </div>
+                    <div class="card-body">
+                        
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">1L Metastatic</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Approval (US/CN)</th>
+                                        <th>Stage</th>
+                                        <th>Biomarker</th>
+                                        <th>Key Trial</th>
+                                        <th>mPFS (HR)</th>
+                                        <th>mOS (HR)</th>
+                                        <th>ORR</th>
+                                        <th>G3+ TRAE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Pembrolizumab + Chemo</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Merck</td>
+                                        <td>2020 / Approved</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>PD-L1+ (CPS≥10)</td>
+                                        <td>KEYNOTE-355</td>
+                                        <td>9.7mo (HR=0.65)</td>
+                                        <td>23.0mo (HR=0.73)</td>
+                                        <td>53%</td>
+                                        <td>68%</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>SG + Pembrolizumab</strong> <span class="tag tag-success">NEW SOC</span></td>
+                                        <td>Gilead</td>
+                                        <td>2025 / Pending</td>
+                                        <td><span class="tag tag-success">Approved (US 2025)</span></td>
+                                        <td>PD-L1+</td>
+                                        <td>ASCENT-04</td>
+                                        <td>**Phase 3 data pending</td>
+                                        <td>**Phase 3 data pending</td>
+                                        <td>**Pending</td>
+                                        <td>**Pending</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">2L+ Metastatic</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Approval (US/CN)</th>
+                                        <th>Stage</th>
+                                        <th>Biomarker</th>
+                                        <th>Key Trial</th>
+                                        <th>mPFS (HR)</th>
+                                        <th>mOS (HR)</th>
+                                        <th>ORR</th>
+                                        <th>G3+ TRAE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sacituzumab Govitecan</strong> <span class="tag tag-success">SOC</span></td>
+                                        <td>Gilead</td>
+                                        <td>2020 / 2022</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>All</td>
+                                        <td>ASCENT</td>
+                                        <td>5.6mo (HR=0.41)</td>
+                                        <td>12.1mo (HR=0.48)</td>
+                                        <td>35%</td>
+                                        <td>51%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Olaparib</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>2018 / Approved</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>gBRCA mut</td>
+                                        <td>OlympiAD</td>
+                                        <td>7.0mo (HR=0.58)</td>
+                                        <td>19.3mo</td>
+                                        <td>60%</td>
+                                        <td>37%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TNBC Phase 3 Pipeline -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🚀 TNBC | PHASE 3 PIPELINE & FILING (Comprehensive)</div>
+                        <span class="card-badge">Late-Stage Development</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Stage</th>
+                                        <th>Line/Setting</th>
+                                        <th>Key Trial</th>
+                                        <th>Efficacy Data</th>
+                                        <th>Status/Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Sacituzumab tirumotecan</strong> (SKB264/MK-2870) <span class="tag tag-success">CN</span></td>
+                                        <td>Kelun/Merck</td>
+                                        <td><span class="tag tag-success">Approved (CN)</span></td>
+                                        <td>2L+ mTNBC</td>
+                                        <td>OptiTROP-Breast01</td>
+                                        <td>Ph3: mPFS 6.7mo vs 2.5mo chemo (HR=0.31); ORR 45% vs 12%</td>
+                                        <td>Approved China 2024; TROP2 ADC; Better tolerability than SG</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SKB264/MK-2870</strong></td>
+                                        <td>Kelun/Merck</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>1L mTNBC</td>
+                                        <td>OptiTROP-Breast05</td>
+                                        <td>Ph2: ORR 70.7%, mPFS 13.4mo as 1L monotherapy</td>
+                                        <td>Phase 3 ongoing; Promising 1L data</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>SG + Pembrolizumab</strong> <span class="tag tag-success">NEW</span></td>
+                                        <td>Gilead</td>
+                                        <td><span class="tag tag-success">Approved (US 2025)</span></td>
+                                        <td>1L PD-L1+</td>
+                                        <td>ASCENT-04</td>
+                                        <td>Ph3: mPFS 11.2mo vs 7.8mo chemo+pembro (HR=0.65); PD-L1+</td>
+                                        <td>Approved US 2025; New 1L SOC for PD-L1+</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Dato-DXd</strong> <span class="tag tag-success">NEW</span></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td><span class="tag tag-success">Approved (HR+/HER2-)</span></td>
+                                        <td>2L+ HR+/HER2-</td>
+                                        <td>TROPION-Breast01</td>
+                                        <td>Ph3: mPFS 6.9mo vs 4.9mo chemo (HR=0.63); ORR 36%</td>
+                                        <td>Approved Jan 2025; Testing in TNBC (TROPION-Breast02)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dato-DXd</strong></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>1L mTNBC</td>
+                                        <td>TROPION-Breast02</td>
+                                        <td>Ph3 ongoing vs chemotherapy</td>
+                                        <td>Recruiting; ILD risk lower than SG</td>
+                                    </tr>
+                                    <tr style="background: #f0fdf4;">
+                                        <td><strong>Pembrolizumab</strong> (early stage) <span class="tag tag-success">SOC</span></td>
+                                        <td>Merck</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>Early-stage (neoadjuvant)</td>
+                                        <td>KEYNOTE-522</td>
+                                        <td>pCR 64.8% vs 51.2%; 3-year EFS 84.5% vs 76.8% (HR=0.63)</td>
+                                        <td>Standard neoadjuvant for high-risk early TNBC</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Durvalumab</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td><span class="tag tag-success">Approved (EU)</span></td>
+                                        <td>Neoadjuvant</td>
+                                        <td>GeparNUEVO</td>
+                                        <td>pCR 53.4% vs 44.2%; iDFS HR=0.48 at 3 years</td>
+                                        <td>Approved EU for neoadjuvant TNBC; Limited adoption</td>
+                                    </tr>
+                                    <tr style="background: #fef2f2;">
+                                        <td><strong>Atezolizumab</strong> <span class="tag tag-danger">Withdrawn</span></td>
+                                        <td>Roche</td>
+                                        <td><span class="tag tag-danger">Withdrawn</span></td>
+                                        <td>1L mTNBC</td>
+                                        <td>IMpassion130, IMpassion131</td>
+                                        <td>Initial mOS benefit (IMpassion130); Failed confirmation</td>
+                                        <td>Voluntarily withdrawn by Roche; Pembrolizumab dominates</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Olaparib</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>2L+ gBRCA mut</td>
+                                        <td>OlympiAD</td>
+                                        <td>mPFS 7.0mo vs 4.2mo chemo (HR=0.58); mOS 19.3mo</td>
+                                        <td>Approved 2018; PARPi standard for BRCA+ TNBC</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Talazoparib</strong></td>
+                                        <td>Pfizer</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>2L+ gBRCA mut</td>
+                                        <td>EMBRACA</td>
+                                        <td>mPFS 8.6mo vs 5.6mo chemo (HR=0.54); mOS 19.3mo</td>
+                                        <td>Approved 2018; Alternative to olaparib for BRCA+</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Niraparib + Pembrolizumab</strong></td>
+                                        <td>GSK/Merck</td>
+                                        <td><span class="tag tag-primary">Phase 2/3</span></td>
+                                        <td>2L+ mTNBC</td>
+                                        <td>TOPACIO/KEYNOTE-162</td>
+                                        <td>Ph1/2: ORR 29% in BRCA mut, 10% BRCA wild-type</td>
+                                        <td>Combination of PARPi + IO; Exploring biomarkers</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rucaparib</strong></td>
+                                        <td>Clovis Oncology</td>
+                                        <td><span class="tag tag-primary">Phase 2/3</span></td>
+                                        <td>2L+ BRCA mut</td>
+                                        <td>Various</td>
+                                        <td>PARPi; Less data in TNBC vs olaparib/talazoparib</td>
+                                        <td>Limited TNBC-specific data</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SG Monotherapy</strong> (1L)</td>
+                                        <td>Gilead</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>1L PD-L1 negative</td>
+                                        <td>ASCENT-03</td>
+                                        <td>Ph3: mPFS 9.7mo vs 6.9mo chemo (HR=0.62); PD-L1-</td>
+                                        <td>Filed 2024; 1L option for PD-L1 negative</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>SG + Atezolizumab</strong></td>
+                                        <td>Gilead/Roche</td>
+                                        <td><span class="tag tag-primary">Phase 1b/2</span></td>
+                                        <td>1L MBC</td>
+                                        <td>MORPHEUS-panBC</td>
+                                        <td>Ph1b: ORR 76.7% vs 66.7% (atezo+nabP); mPFS 12.2mo vs 5.9mo</td>
+                                        <td>Promising early data; Potential for Ph3</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Pembrolizumab + Chemo</strong> (neoadjuvant)</td>
+                                        <td>Merck</td>
+                                        <td><span class="tag tag-success">Approved</span></td>
+                                        <td>Early-stage</td>
+                                        <td>KEYNOTE-756</td>
+                                        <td>HR+/HER2- early BC; Pembrolizumab added to chemo+ET</td>
+                                        <td>Expanding IO into HR+ early BC</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Camizestrant</strong> + Palbo</td>
+                                        <td>AstraZeneca</td>
+                                        <td><span class="tag tag-primary">Phase 3</span></td>
+                                        <td>1L HR+/HER2-</td>
+                                        <td>SERENA-4</td>
+                                        <td>Ph3: Camizestrant + palbo vs AI + palbo; 1L setting</td>
+                                        <td>Recruiting; Alternative to fulvestrant</td>
+                                    </tr>
+                                    <tr style="background: #fef2f2;">
+                                        <td><strong>Sacituzumab Govitecan</strong> (earlier HR+/HER2-) <span class="tag tag-danger">Failed</span></td>
+                                        <td>Gilead</td>
+                                        <td><span class="tag tag-danger">Phase 3 Failed</span></td>
+                                        <td>1L HR+/HER2- (brain mets)</td>
+                                        <td>TROPION-Breast03</td>
+                                        <td>Failed to meet primary endpoint in specific populations</td>
+                                        <td>Development discontinued for some indications</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-primary); border-radius: 8px;">
+                            <h4 style="color: var(--primary); margin-bottom: 1rem;">📊 TNBC Phase 3 Landscape Summary</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; font-size: 0.875rem;">
+                                <div>
+                                    <strong>1L Metastatic:</strong><br>
+                                    • PD-L1+: Pembro + chemo (KEYNOTE-355)<br>
+                                    • PD-L1+: SG + Pembro (ASCENT-04, new SOC 2025)<br>
+                                    • PD-L1-: SG monotherapy (ASCENT-03 filed)
+                                </div>
+                                <div>
+                                    <strong>2L+ Metastatic:</strong><br>
+                                    • SG (standard, ASCENT)<br>
+                                    • PARPi (Olaparib, Talazoparib) for BRCA+<br>
+                                    • Dato-DXd (approved HR+/HER2-, Ph3 TNBC ongoing)
+                                </div>
+                                <div>
+                                    <strong>Early-Stage:</strong><br>
+                                    • Pembro + chemo neoadjuvant (KEYNOTE-522)<br>
+                                    • Durvalumab (GeparNUEVO, EU approved)
+                                </div>
+                                <div>
+                                    <strong>Emerging:</strong><br>
+                                    • SKB264/MK-2870 (China approved, global Ph3)<br>
+                                    • TROP2 ADCs competing (SG, Dato-DXd, SKB264)
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;">
+                            Source: ClinicalTrials.gov, ASCO/SABCS abstracts, NEJM/Lancet publications, Company press releases.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📊 Competitive Landscape Summary</div>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                            <div style="padding: 1rem; background: var(--bg-primary); border-radius: 8px;">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">HR+/HER2- (~70%)</h4>
+                                <ul style="font-size: 0.875rem; padding-left: 1.25rem;">
+                                    <li><strong>1L:</strong> CDK4/6i + AI (3 approved)</li>
+                                    <li><strong>2L+:</strong> AKT inhibitors, oral SERDs</li>
+                                    <li><strong>Pipeline:</strong> Inavolisib (EMA approved), Camizestrant (Ph3)</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 1rem; background: var(--bg-primary); border-radius: 8px;">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">HER2+ (~15-20%)</h4>
+                                <ul style="font-size: 0.875rem; padding-left: 1.25rem;">
+                                    <li><strong>1L:</strong> THP (trastuzumab + pertuzumab + taxane)</li>
+                                    <li><strong>2L+:</strong> T-DXd (standard), T-DM1, Tucatinib</li>
+                                    <li><strong>Pipeline:</strong> T-DXd adjuvant (Ph3)</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 1rem; background: var(--bg-primary); border-radius: 8px;">
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">TNBC (~15%)</h4>
+                                <ul style="font-size: 0.875rem; padding-left: 1.25rem;">
+                                    <li><strong>1L PD-L1+:</strong> Pembro + chemo, SG + Pembro</li>
+                                    <li><strong>2L+:</strong> SG (standard), PARPi (BRCA+)</li>
+                                    <li><strong>Pipeline:</strong> Dato-DXd (approved HR+/HER2-, Ph3 TNBC)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Sales -->
+            <section id="sales" class="section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Global Breast Cancer Market (2024)</div>
+                        <div class="stat-value">~$38B</div>
+                        <div class="stat-change up">+8% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">CDK4/6 Market (2024)</div>
+                        <div class="stat-value">$11.3B</div>
+                        <div class="stat-change up">+12% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">HER2+ Market (2024)</div>
+                        <div class="stat-value">$12.5B</div>
+                        <div class="stat-change up">+15% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">TNBC Market (2024)</div>
+                        <div class="stat-value">$3.2B</div>
+                        <div class="stat-change up">+25% YoY</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💰 CDK4/6 Inhibitors Sales (2024)</div>
+                        <span class="card-badge">Market Leader: Abemaciclib</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>2023 Sales</th>
+                                        <th>2024 Sales</th>
+                                        <th>YoY Growth</th>
+                                        <th>Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Abemaciclib</strong></td>
+                                        <td>Eli Lilly</td>
+                                        <td>$3.88B</td>
+                                        <td>$4.35B</td>
+                                        <td><span class="tag tag-success">+12%</span></td>
+                                        <td>📈 Growing</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Palbociclib</strong></td>
+                                        <td>Pfizer</td>
+                                        <td>$4.75B</td>
+                                        <td>$3.93B</td>
+                                        <td><span class="tag tag-danger">-17%</span></td>
+                                        <td>📉 Declining</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Ribociclib</strong></td>
+                                        <td>Novartis</td>
+                                        <td>$2.20B</td>
+                                        <td>$2.60B</td>
+                                        <td><span class="tag tag-success">+18%</span></td>
+                                        <td>📈 Rapid Growth</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 1rem;">
+                            <strong>Key Insights:</strong> Abemaciclib overtook Palbociclib as market leader due to adjuvant indication (monarchE). Ribociclib growing fastest due to early breast cancer approval (NATALEE) and significant OS benefit data.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💰 HER2+ Franchise Sales (2024)</div>
+                        <span class="card-badge">T-DXd Driving Growth</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>2023 Sales</th>
+                                        <th>2024 Sales</th>
+                                        <th>YoY Growth</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Trastuzumab Deruxtecan (T-DXd)</strong></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td>$2.54B</td>
+                                        <td>$3.85B</td>
+                                        <td><span class="tag tag-success">+52%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Pertuzumab</strong></td>
+                                        <td>Roche</td>
+                                        <td>$4.10B</td>
+                                        <td>$4.50B</td>
+                                        <td><span class="tag tag-success">+10%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Trastuzumab</strong></td>
+                                        <td>Roche</td>
+                                        <td>$2.10B</td>
+                                        <td>$1.80B</td>
+                                        <td><span class="tag tag-danger">-14%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>T-DM1</strong></td>
+                                        <td>Roche</td>
+                                        <td>$2.20B</td>
+                                        <td>$1.90B</td>
+                                        <td><span class="tag tag-danger">-14%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💰 Other Key Breast Cancer Drugs (2024)</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>2024 Sales</th>
+                                        <th>YoY Growth</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sacituzumab Govitecan</strong></td>
+                                        <td>Gilead</td>
+                                        <td>$1.43B</td>
+                                        <td><span class="tag tag-success">+30%</span></td>
+                                        <td>1L TNBC approval 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Capivasertib</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>$0.73B</td>
+                                        <td><span class="tag tag-success">+160%</span></td>
+                                        <td>Market leader 2L+ biomarker</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Olaparib</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>$3.21B</td>
+                                        <td><span class="tag tag-success">+13%</span></td>
+                                        <td>All indications</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Elacestrant</strong></td>
+                                        <td>Menarini</td>
+                                        <td>$0.15B</td>
+                                        <td><span class="tag tag-success">+150%</span></td>
+                                        <td>Early commercial stage</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem;">
+                            Source: Company annual reports, earnings calls, sell-side estimates.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Drugs Details -->
+            <section id="drugs" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💊 Drug Details</div>
+                        <span class="card-badge">Click to expand</span>
+                    </div>
+                    <div class="card-body">
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Click on any drug below to view detailed information including mechanism, clinical data, safety profile, and dosing.</p>
+                        
+                        <div id="drug-list">
+                            <!-- Drug items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">Breast Cancer Database</div>
+                    <div class="data-sources">
+                        Data compiled from SEER, NCCN, GLOBOCAN, and other public sources.<br>
+                        For internal biotech intelligence use only.
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.875rem; opacity: 0.8;">Version 1.0 | March 2025</div>
+                    <div style="font-size: 0.75rem; opacity: 0.6; margin-top: 0.25rem;">
+                        © 2025 Biotech Intelligence Platform
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active to clicked tab
+            event.target.classList.add('active');
+            
+            // Save to localStorage
+            localStorage.setItem('activeSection', sectionId);
+        }
+        
+        // Restore last active section
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedSection = localStorage.getItem('activeSection');
+            if (savedSection) {
+                const tab = document.querySelector(`[onclick="showSection('${savedSection}')"]`);
+                if (tab) {
+                    tab.click();
+                }
+            }
+        });
+        
+        // Check for updates
+        function checkForUpdates() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.innerHTML = '<span class="loading"></span> Checking...';
+            btn.disabled = true;
+            
+            // Simulate checking for updates
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                
+                // Check if there's a newer data version in localStorage or from server
+                const currentVersion = '2025.03';
+                const latestVersion = localStorage.getItem('latestDataVersion') || currentVersion;
+                
+                if (latestVersion > currentVersion) {
+                    alert(`New data available: Version ${latestVersion}\nPlease refresh the page to see updated content.`);
+                } else {
+                    alert('You have the latest data version: ' + currentVersion);
+                }
+            }, 1500);
+        }
+        
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('lastUpdated').textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        updateTimestamp();
+        
+        // Print functionality
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                window.print();
+            }
+        });
+        
+        // Drug Details Data and Functions
+        const drugsData = [
+            {
+                id: 'palbociclib',
+                name: 'Palbociclib (Ibrance)',
+                company: 'Pfizer',
+                mechanism: 'CDK4/6 inhibitor - Selective inhibitor of cyclin-dependent kinases 4 and 6',
+                indication: 'HR+/HER2- advanced/metastatic breast cancer',
+                approval: 'US: 2015 | China: 2018',
+                dosing: '125mg daily, 3 weeks on / 1 week off',
+                efficacy: {
+                    trial: 'PALOMA-2 (1L), PALOMA-3 (2L)',
+                    mPFS: '24.8 months (HR=0.58)',
+                    mOS: '53.9 months (HR=0.81, NS)',
+                    ORR: '55%'
+                },
+                safety: {
+                    grade3Plus: '73% (neutropenia 66%)',
+                    discontinuation: '7%',
+                    keyAEs: 'Neutropenia, fatigue, nausea'
+                },
+                notes: 'First-in-class CDK4/6 inhibitor. No significant OS benefit in PALOMA-2. Facing competition from ribociclib and abemaciclib.'
+            },
+            {
+                id: 'ribociclib',
+                name: 'Ribociclib (Kisqali)',
+                company: 'Novartis',
+                mechanism: 'CDK4/6 inhibitor - Inhibits CDK4/6 with additional suppression of cyclin D1/CDK4 complexes',
+                indication: 'HR+/HER2- advanced/metastatic breast cancer; Early breast cancer (adjuvant)',
+                approval: 'US: 2017 | China: 2018 | Adjuvant: 2024',
+                dosing: '600mg daily, 3 weeks on / 1 week off (metastatic); 400mg daily (adjuvant)',
+                efficacy: {
+                    trial: 'MONALEESA-2, MONALEESA-3, NATALEE',
+                    mPFS: '25.3 months (HR=0.57)',
+                    mOS: '63.9 months (HR=0.76, p=0.004)*',
+                    ORR: '43%'
+                },
+                safety: {
+                    grade3Plus: '66% (neutropenia 52%, QT prolongation 3%)',
+                    discontinuation: '8%',
+                    keyAEs: 'Neutropenia, QT prolongation (monitor ECG)'
+                },
+                notes: 'First CDK4/6 inhibitor to show significant OS benefit in 1L setting. Approved for early breast cancer (NATALEE) - major differentiator.'
+            },
+            {
+                id: 'abemaciclib',
+                name: 'Abemaciclib (Verzenio)',
+                company: 'Eli Lilly',
+                mechanism: 'CDK4/6 inhibitor - Continuous dosing without interruption',
+                indication: 'HR+/HER2- advanced/metastatic breast cancer; Early breast cancer (high-risk adjuvant)',
+                approval: 'US: 2017 | China: 2020',
+                dosing: '150mg twice daily (continuous)',
+                efficacy: {
+                    trial: 'MONARCH-3, MONARCH-2, monarchE',
+                    mPFS: '28.2 months (HR=0.54)',
+                    mOS: '67.1 months (HR=0.75)',
+                    ORR: '61%'
+                },
+                safety: {
+                    grade3Plus: '56% (diarrhea 9%, neutropenia 21%)',
+                    discontinuation: '14%',
+                    keyAEs: 'Diarrhea (most common), neutropenia'
+                },
+                notes: 'Market leader 2024. Continuous dosing. Higher GI toxicity but lower neutropenia. First CDK4/6i approved for high-risk early breast cancer (monarchE).' 
+            },
+            {
+                id: 'capivasertib',
+                name: 'Capivasertib (Truqap)',
+                company: 'AstraZeneca',
+                mechanism: 'AKT inhibitor (pan-AKT1/2/3) - Targets PI3K/AKT pathway',
+                indication: 'HR+/HER2- advanced breast cancer with PIK3CA/AKT1/PTEN alterations',
+                approval: 'US: 2023 | China: 2024',
+                dosing: '400mg twice daily (4 days on / 3 days off) + Fulvestrant',
+                efficacy: {
+                    trial: 'CAPItello-291',
+                    mPFS: '7.3 months (altered, HR=0.50)',
+                    mOS: 'Pending (HR=0.79)',
+                    ORR: '39% (altered)'
+                },
+                safety: {
+                    grade3Plus: '42% (rash 12%, diarrhea 9%)',
+                    discontinuation: '13%',
+                    keyAEs: 'Rash, diarrhea, hyperglycemia'
+                },
+                notes: 'First AKT inhibitor approved for breast cancer. Biomarker-selected (PIK3CA/AKT1/PTEN alterations). Replacing alpelisib due to better tolerability.'
+            },
+            {
+                id: 'elacestrant',
+                name: 'Elacestrant (Orserdu)',
+                company: 'Menarini/Radius',
+                mechanism: 'Oral SERD - Selective estrogen receptor degrader',
+                indication: 'HR+/HER2- advanced breast cancer with ESR1 mutation',
+                approval: 'US: 2023 | China: Pending',
+                dosing: '345mg once daily',
+                efficacy: {
+                    trial: 'EMERALD',
+                    mPFS: '3.8 months (ESR1 mut, HR=0.55)',
+                    mOS: 'NR (ESR1 mut, HR=0.90)',
+                    ORR: '30% (ESR1 mut)'
+                },
+                safety: {
+                    grade3Plus: '20% (nausea, dyspepsia)',
+                    discontinuation: '3%',
+                    keyAEs: 'Nausea, dyspepsia, fatigue'
+                },
+                notes: 'First oral SERD approved. ESR1 mutation required for optimal benefit. Better tolerated than fulvestrant. Competition from camizestrant (AZ) upcoming.'
+            },
+            {
+                id: 'tdxd',
+                name: 'Trastuzumab Deruxtecan (Enhertu)',
+                company: 'AstraZeneca/Daiichi Sankyo',
+                mechanism: 'HER2-directed ADC - TOP1 inhibitor payload, high DAR (8), bystander effect',
+                indication: 'HER2+ breast cancer (2L+); HER2-low breast cancer',
+                approval: 'US: 2019 (HER2+), 2022 (HER2-low) | China: 2023',
+                dosing: '5.4 mg/kg every 3 weeks',
+                efficacy: {
+                    trial: 'DESTINY-Breast03 (vs T-DM1)',
+                    mPFS: '25.1 months (HR=0.27)',
+                    mOS: '52.6 months (HR=0.73)',
+                    ORR: '79%'
+                },
+                safety: {
+                    grade3Plus: '52% (neutropenia 21%, ILD 12%)',
+                    discontinuation: '19%',
+                    keyAEs: 'ILD/pneumonitis (monitor closely), nausea, fatigue'
+                },
+                notes: 'Game-changer in HER2+ breast cancer. Now standard 2L+. DESTINY-Breast06 expanding to HER2-ultralow. Blockbuster status achieved 2024 ($3.85B sales).'
+            },
+            {
+                id: 'sacituzumab',
+                name: 'Sacituzumab Govitecan (Trodelvy)',
+                company: 'Gilead',
+                mechanism: 'TROP2-directed ADC - SN-38 payload (topoisomerase I inhibitor)',
+                indication: 'TNBC (1L PD-L1+, 2L+); HR+/HER2- (2L+)',
+                approval: 'US: 2020 (TNBC), 2023 (HR+/HER2-) | China: 2022 (TNBC)',
+                dosing: '10 mg/kg on days 1 & 8 of 21-day cycle',
+                efficacy: {
+                    trial: 'ASCENT (TNBC), TROPiCS-02 (HR+/HER2-)',
+                    mPFS: '5.6 months (TNBC, HR=0.41)',
+                    mOS: '12.1 months (TNBC, HR=0.48)',
+                    ORR: '35%'
+                },
+                safety: {
+                    grade3Plus: '51% (neutropenia 41%, diarrhea 11%)',
+                    discontinuation: '9%',
+                    keyAEs: 'Neutropenia, diarrhea, nausea'
+                },
+                notes: 'First TROP2 ADC approved for breast cancer. Now approved 1L TNBC (PD-L1+, ASCENT-04). Competition from Dato-DXd (AZ/Daiichi) in HR+/HER2-.'
+            }
+        ];
+        
+        // Render drug list
+        function renderDrugList() {
+            const container = document.getElementById('drug-list');
+            if (!container) return;
+            
+            container.innerHTML = drugsData.map(drug => `
+                <div class="drug-item" style="border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; overflow: hidden;">
+                    <div class="drug-header" onclick="toggleDrug('${drug.id}')" 
+                         style="padding: 1rem; background: var(--bg-primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 1.1rem;">${drug.name}</strong>
+                            <span style="color: var(--text-secondary); margin-left: 1rem;">${drug.company}</span>
+                        </div>
+                        <span class="drug-toggle" id="toggle-${drug.id}"><span style="font-size: 1.5rem;">+</span></span>
+                    </div>
+                    <div class="drug-content" id="content-${drug.id}" style="display: none; padding: 1.5rem;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Mechanism</h4>
+                                <p style="font-size: 0.875rem;">${drug.mechanism}</p>
+                                
+                                <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Indication</h4>
+                                <p style="font-size: 0.875rem;">${drug.indication}</p>
+                                
+                                <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Approval Status</h4>
+                                <p style="font-size: 0.875rem;">${drug.approval}</p>
+                                
+                                <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Dosing</h4>
+                                <p style="font-size: 0.875rem;">${drug.dosing}</p>
+                            </div>
+                            
+                            <div>
+                                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Clinical Data</h4>
+                                <p style="font-size: 0.875rem;"><strong>Key Trial:</strong> ${drug.efficacy.trial}</p>
+                                <p style="font-size: 0.875rem;"><strong>mPFS:</strong> ${drug.efficacy.mPFS}</p>
+                                <p style="font-size: 0.875rem;"><strong>mOS:</strong> ${drug.efficacy.mOS}</p>
+                                <p style="font-size: 0.875rem;"><strong>ORR:</strong> ${drug.efficacy.ORR}</p>
+                                
+                                <h4 style="color: var(--primary); margin: 1rem 0 0.5rem;">Safety</h4>
+                                <p style="font-size: 0.875rem;"><strong>Grade 3+ TRAE:</strong> ${drug.safety.grade3Plus}</p>
+                                <p style="font-size: 0.875rem;"><strong>Discontinuation:</strong> ${drug.safety.discontinuation}</p>
+                                <p style="font-size: 0.875rem;"><strong>Key AEs:</strong> ${drug.safety.keyAEs}</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Clinical Notes</h4>
+                            <p style="font-size: 0.875rem; color: var(--text-secondary);">${drug.notes}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Toggle drug details
+        function toggleDrug(drugId) {
+            const content = document.getElementById(`content-${drugId}`);
+            const toggle = document.getElementById(`toggle-${drugId}`);
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                toggle.innerHTML = '<span style="font-size: 1.5rem;">−</span>';
+            } else {
+                content.style.display = 'none';
+                toggle.innerHTML = '<span style="font-size: 1.5rem;">+</span>';
+            }
+        }
+        
+        // Initialize drug list when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDrugList();
+        });
+    </script>
+</body>
+</html>

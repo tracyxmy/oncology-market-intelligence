@@ -1,0 +1,559 @@
+{
+  "drugs": [
+    {
+      "id": "palbociclib",
+      "name": "Palbociclib",
+      "brandName": "Ibrance",
+      "company": "Pfizer",
+      "mechanism": "CDK4/6 inhibitor",
+      "indication": "HR+/HER2- advanced/metastatic breast cancer",
+      "isSOC": true,
+      "approval": {
+        "us": "2015",
+        "cn": "2018"
+      },
+      "stage": "Approved",
+      "line": "1L",
+      "keyTrial": "PALOMA-2 (1L), PALOMA-3 (2L)",
+      "efficacy": {
+        "mPFS": "24.8 months (vs 14.5, HR=0.58)",
+        "mOS": "53.9 months (vs 44.8, HR=0.81, NS)",
+        "ORR": "55%",
+        "source": "PALOMA-2"
+      },
+      "safety": {
+        "grade3PlusTRAE": "73% (neutropenia 66%)",
+        "discontinuation": "7%"
+      },
+      "notes": "First-in-class CDK4/6 inhibitor. No significant OS benefit in PALOMA-2.",
+      "sales": {
+        "2023": "$4.75B",
+        "2024": "$3.93B",
+        "trend": "Declining due to competition"
+      }
+    },
+    {
+      "id": "ribociclib",
+      "name": "Ribociclib",
+      "brandName": "Kisqali",
+      "company": "Novartis",
+      "mechanism": "CDK4/6 inhibitor",
+      "indication": "HR+/HER2- advanced/metastatic breast cancer",
+      "isSOC": true,
+      "approval": {
+        "us": "2017",
+        "cn": "2018"
+      },
+      "stage": "Approved",
+      "line": "1L",
+      "keyTrial": "MONALEESA-2 (1L), MONALEESA-3 (2L), NATALEE (Adjuvant)",
+      "efficacy": {
+        "mPFS": "25.3 months (vs 16.0, HR=0.57)",
+        "mOS": "63.9 months (vs 51.8, HR=0.76, p=0.004)",
+        "ORR": "43%",
+        "source": "MONALEESA-2"
+      },
+      "safety": {
+        "grade3PlusTRAE": "66% (neutropenia 52%, QT prolongation 3%)",
+        "discontinuation": "8%"
+      },
+      "notes": "First CDK4/6 inhibitor to show significant OS benefit in 1L setting. Approved for early breast cancer (NATALEE).",
+      "sales": {
+        "2023": "$2.20B",
+        "2024": "$2.60B",
+        "trend": "Growing rapidly"
+      }
+    },
+    {
+      "id": "abemaciclib",
+      "name": "Abemaciclib",
+      "brandName": "Verzenio",
+      "company": "Eli Lilly",
+      "mechanism": "CDK4/6 inhibitor",
+      "indication": "HR+/HER2- advanced/metastatic breast cancer",
+      "isSOC": true,
+      "approval": {
+        "us": "2017",
+        "cn": "2020"
+      },
+      "stage": "Approved",
+      "line": "1L, Adjuvant",
+      "keyTrial": "MONARCH-3 (1L), MONARCH-2 (2L), monarchE (Adjuvant)",
+      "efficacy": {
+        "mPFS": "28.2 months (vs 14.8, HR=0.54)",
+        "mOS": "67.1 months (vs 54.5, HR=0.75, NS)",
+        "ORR": "61%",
+        "source": "MONARCH-3"
+      },
+      "safety": {
+        "grade3PlusTRAE": "56% (diarrhea 9%, neutropenia 21%)",
+        "discontinuation": "14%"
+      },
+      "notes": "Continuous dosing. Higher GI toxicity but lower neutropenia. First CDK4/6i approved for high-risk early breast cancer (monarchE).",
+      "sales": {
+        "2023": "$3.88B",
+        "2024": "$4.35B",
+        "trend": "Strong growth, market leader"
+      }
+    },
+    {
+      "id": "capivasertib",
+      "name": "Capivasertib",
+      "brandName": "Truqap",
+      "company": "AstraZeneca",
+      "mechanism": "AKT inhibitor (AKT1/2/3)",
+      "indication": "HR+/HER2- advanced breast cancer (PIK3CA/AKT1/PTEN altered)",
+      "isSOC": true,
+      "approval": {
+        "us": "2023",
+        "cn": "2024"
+      },
+      "stage": "Approved",
+      "line": "2L+ (post-CDK4/6i)",
+      "keyTrial": "CAPItello-291",
+      "efficacy": {
+        "mPFS": "7.3 months (altered, HR=0.50)",
+        "mOS": "NR (altered, HR=0.79)",
+        "ORR": "39% (altered)",
+        "source": "CAPItello-291"
+      },
+      "safety": {
+        "grade3PlusTRAE": "42% (rash 12%, diarrhea 9%)",
+        "discontinuation": "13%"
+      },
+      "notes": "First AKT inhibitor approved for breast cancer. Biomarker-selected (PIK3CA/AKT1/PTEN alterations). No benefit in CAPItello-290 (TNBC).",
+      "sales": {
+        "2023": "$0.28B",
+        "2024": "$0.73B",
+        "2025_projected": "$0.8B",
+        "trend": "Rapid growth, market leader in biomarker-altered 2L+"
+      }
+    },
+    {
+      "id": "elacestrant",
+      "name": "Elacestrant",
+      "brandName": "Orserdu",
+      "company": "Menarini/Radius",
+      "mechanism": "Oral SERD (Selective Estrogen Receptor Degrader)",
+      "indication": "HR+/HER2- advanced breast cancer (ESR1 mutated)",
+      "isSOC": true,
+      "approval": {
+        "us": "2023",
+        "cn": "Pending"
+      },
+      "stage": "Approved",
+      "line": "2L+ (post-CDK4/6i)",
+      "keyTrial": "EMERALD",
+      "efficacy": {
+        "mPFS": "3.8 months (ESR1 mut, HR=0.55)",
+        "mOS": "NR (ESR1 mut, HR=0.90)",
+        "ORR": "30% (ESR1 mut)",
+        "source": "EMERALD"
+      },
+      "safety": {
+        "grade3PlusTRAE": "20% (nausea, dyspepsia)",
+        "discontinuation": "3%"
+      },
+      "notes": "First oral SERD approved. ESR1 mutation required for optimal benefit. Better tolerated than fulvestrant.",
+      "sales": {
+        "2023": "$0.06B",
+        "2024": "$0.15B",
+        "trend": "Early commercial stage"
+      }
+    },
+    {
+      "id": "alpelisib",
+      "name": "Alpelisib",
+      "brandName": "Piqray",
+      "company": "Novartis",
+      "mechanism": "PI3Kα inhibitor",
+      "indication": "HR+/HER2- advanced breast cancer (PIK3CA mutated)",
+      "isSOC": false,
+      "approval": {
+        "us": "2019",
+        "cn": "Pending"
+      },
+      "stage": "Approved",
+      "line": "2L+",
+      "keyTrial": "SOLAR-1",
+      "efficacy": {
+        "mPFS": "11.0 months (PIK3CA mut, HR=0.65)",
+        "mOS": "39.3 months (PIK3CA mut, HR=0.86, NS)",
+        "ORR": "36%",
+        "source": "SOLAR-1"
+      },
+      "safety": {
+        "grade3PlusTRAE": "64% (hyperglycemia 36%, rash 10%)",
+        "discontinuation": "25%"
+      },
+      "notes": "First PI3K inhibitor approved for breast cancer. High discontinuation rate due to hyperglycemia.",
+      "sales": {
+        "2023": "$0.35B",
+        "2024": "$0.32B",
+        "trend": "Declining, challenged by Capivasertib"
+      }
+    },
+    {
+      "id": "everolimus",
+      "name": "Everolimus",
+      "brandName": "Afinitor",
+      "company": "Novartis",
+      "mechanism": "mTOR inhibitor",
+      "indication": "HR+/HER2- advanced breast cancer (post-AI)",
+      "isSOC": false,
+      "approval": {
+        "us": "2012",
+        "cn": "Approved"
+      },
+      "stage": "Approved",
+      "line": "2L+",
+      "keyTrial": "BOLERO-2",
+      "efficacy": {
+        "mPFS": "7.8 months (vs 3.2, HR=0.45)",
+        "mOS": "31.0 months (vs 26.6, HR=0.89, NS)",
+        "ORR": "12%",
+        "source": "BOLERO-2"
+      },
+      "safety": {
+        "grade3PlusTRAE": "42% (stomatitis 8%, anemia 6%)",
+        "discontinuation": "19%"
+      },
+      "notes": "Older agent. Being replaced by newer agents but still used in some settings.",
+      "sales": {
+        "2023": "$0.45B (all indications)",
+        "trend": "Declining"
+      }
+    },
+    {
+      "id": "trastuzumab",
+      "name": "Trastuzumab",
+      "brandName": "Herceptin",
+      "company": "Roche",
+      "mechanism": "Anti-HER2 monoclonal antibody",
+      "indication": "HER2+ breast cancer",
+      "isSOC": true,
+      "approval": {
+        "us": "1998",
+        "cn": "2002"
+      },
+      "stage": "Approved",
+      "line": "All lines",
+      "keyTrial": "HERA (Adjuvant), CLEOPATRA (1L MBC)",
+      "efficacy": {
+        "mPFS": "18.5 months (with pertuzumab, vs 12.4)",
+        "mOS": "56.5 months (with pertuzumab, vs 40.8, HR=0.68)",
+        "ORR": "80%",
+        "source": "CLEOPATRA"
+      },
+      "safety": {
+        "grade3PlusTRAE": "15% (cardiotoxicity 3%)",
+        "discontinuation": "2%"
+      },
+      "notes": "Cornerstone of HER2+ breast cancer treatment. Biosimilars now available.",
+      "sales": {
+        "2023": "$2.1B (declining due to biosimilars)",
+        "trend": "Declining, biosimilar competition"
+      }
+    },
+    {
+      "id": "pertuzumab",
+      "name": "Pertuzumab",
+      "brandName": "Perjeta",
+      "company": "Roche",
+      "mechanism": "Anti-HER2 monoclonal antibody (different epitope)",
+      "indication": "HER2+ breast cancer",
+      "isSOC": true,
+      "approval": {
+        "us": "2012",
+        "cn": "2018"
+      },
+      "stage": "Approved",
+      "line": "1L (with trastuzumab)",
+      "keyTrial": "CLEOPATRA (MBC), APHINITY (Adjuvant)",
+      "efficacy": {
+        "mPFS": "18.5 months (vs 12.4, HR=0.62)",
+        "mOS": "56.5 months (vs 40.8, HR=0.68)",
+        "ORR": "80%",
+        "source": "CLEOPATRA"
+      },
+      "safety": {
+        "grade3PlusTRAE": "18% (diarrhea 8%)",
+        "discontinuation": "3%"
+      },
+      "notes": "Dual HER2 blockade (with trastuzumab) standard of care for HER2+ disease.",
+      "sales": {
+        "2023": "$4.1B",
+        "2024": "$4.5B",
+        "trend": "Stable"
+      }
+    },
+    {
+      "id": "tdm1",
+      "name": "Ado-trastuzumab emtansine",
+      "brandName": "Kadcyla (T-DM1)",
+      "company": "Roche",
+      "mechanism": "HER2-directed ADC",
+      "indication": "HER2+ breast cancer (residual disease post-neoadjuvant, 2L+ MBC)",
+      "isSOC": true,
+      "approval": {
+        "us": "2013",
+        "cn": "2020"
+      },
+      "stage": "Approved",
+      "line": "Adjuvant (residual), 2L MBC",
+      "keyTrial": "KATHERINE (Adjuvant), EMILIA (MBC)",
+      "efficacy": {
+        "mPFS": "9.6 months (vs 6.4, HR=0.65)",
+        "mOS": "30.9 months (vs 25.1, HR=0.68)",
+        "ORR": "43%",
+        "source": "EMILIA (vs T-DXd in DESTINY-Breast03)"
+      },
+      "safety": {
+        "grade3PlusTRAE": "48% (thrombocytopenia 14%, liver enzymes 8%)",
+        "discontinuation": "16%"
+      },
+      "notes": "Being replaced by T-DXd in 2L+ setting but remains important in adjuvant setting.",
+      "sales": {
+        "2023": "$2.2B",
+        "2024": "$1.9B",
+        "trend": "Declining due to T-DXd"
+      }
+    },
+    {
+      "id": "tdxd",
+      "name": "Trastuzumab deruxtecan",
+      "brandName": "Enhertu (T-DXd)",
+      "company": "AZ/Daiichi Sankyo",
+      "mechanism": "HER2-directed ADC (TOP1 inhibitor payload)",
+      "indication": "HER2+ breast cancer (2L+), HER2-low breast cancer",
+      "isSOC": true,
+      "approval": {
+        "us": "2019 (HER2+), 2022 (HER2-low)",
+        "cn": "2023"
+      },
+      "stage": "Approved",
+      "line": "2L+ HER2+, HER2-low",
+      "keyTrial": "DESTINY-Breast03 (2L HER2+), DESTINY-Breast04 (HER2-low)",
+      "efficacy": {
+        "mPFS": "25.1 months (vs 7.2, HR=0.27)",
+        "mOS": "52.6 months (vs 42.7, HR=0.73)",
+        "ORR": "79%",
+        "source": "DESTINY-Breast03 (vs T-DM1)"
+      },
+      "safety": {
+        "grade3PlusTRAE": "52% (neutropenia 21%, anemia 9%, ILD 12%)",
+        "discontinuation": "19%"
+      },
+      "notes": "Game-changer in HER2+ breast cancer. Now standard 2L+. Expanding to HER2-ultralow (DESTINY-Breast06).",
+      "sales": {
+        "2023": "$2.54B",
+        "2024": "$3.85B",
+        "2025": "$5.0B+",
+        "trend": "Rapid growth, blockbuster"
+      }
+    },
+    {
+      "id": "tucatinib",
+      "name": "Tucatinib",
+      "brandName": "Tukysa",
+      "company": "Seagen/Pfizer",
+      "mechanism": "HER2 TKI (tyrosine kinase inhibitor)",
+      "indication": "HER2+ MBC (with brain mets), 3L+",
+      "isSOC": true,
+      "approval": {
+        "us": "2020",
+        "cn": "Pending"
+      },
+      "stage": "Approved",
+      "line": "2L+ (CNS mets), 3L+",
+      "keyTrial": "HER2CLIMB",
+      "efficacy": {
+        "mPFS": "7.8 months (vs 5.6, HR=0.54)",
+        "mOS": "21.9 months (vs 17.4, HR=0.66)",
+        "ORR": "41%",
+        "source": "HER2CLIMB (vs placebo + trastuzumab + capecitabine)"
+      },
+      "safety": {
+        "grade3PlusTRAE": "27% (diarrhea 13%, transaminitis 8%)",
+        "discontinuation": "6%"
+      },
+      "notes": "Active in CNS metastases. Important option for brain mets.",
+      "sales": {
+        "2023": "$0.35B",
+        "2024": "$0.45B",
+        "trend": "Growing"
+      }
+    },
+    {
+      "id": "sacituzumab",
+      "name": "Sacituzumab govitecan",
+      "brandName": "Trodelvy (SG)",
+      "company": "Gilead",
+      "mechanism": "TROP2-directed ADC (SN-38 payload)",
+      "indication": "TNBC (2L+), HR+/HER2- (2L+), 1L TNBC",
+      "isSOC": true,
+      "approval": {
+        "us": "2020 (TNBC), 2023 (HR+/HER2-)",
+        "cn": "2022 (TNBC)"
+      },
+      "stage": "Approved",
+      "line": "1L TNBC (PD-L1+), 2L+ TNBC, 2L+ HR+/HER2-",
+      "keyTrial": "ASCENT (TNBC), TROPiCS-02 (HR+/HER2-), ASCENT-04 (1L TNBC)",
+      "efficacy": {
+        "mPFS": "5.6 months (TNBC, vs 1.7, HR=0.41)",
+        "mOS": "12.1 months (TNBC, vs 6.7, HR=0.48)",
+        "ORR": "35%",
+        "source": "ASCENT (vs physician's choice)"
+      },
+      "safety": {
+        "grade3PlusTRAE": "51% (neutropenia 41%, diarrhea 11%)",
+        "discontinuation": "9%"
+      },
+      "notes": "First TROP2 ADC approved for breast cancer. Now approved 1L TNBC (PD-L1+).",
+      "sales": {
+        "2023": "$1.10B",
+        "2024": "$1.43B",
+        "2025": "$1.8B+",
+        "trend": "Strong growth"
+      }
+    },
+    {
+      "id": "pembrolizumab",
+      "name": "Pembrolizumab",
+      "brandName": "Keytruda",
+      "company": "Merck",
+      "mechanism": "PD-1 inhibitor",
+      "indication": "TNBC (1L PD-L1+, adjuvant), HR+/HER2- (2L MSI-H/dMMR)",
+      "isSOC": true,
+      "approval": {
+        "us": "2020 (TNBC), 2021 (Early TNBC)",
+        "cn": "Approved"
+      },
+      "stage": "Approved",
+      "line": "1L TNBC (CPS≥10), Adjuvant TNBC",
+      "keyTrial": "KEYNOTE-355 (1L), KEYNOTE-522 (Adjuvant)",
+      "efficacy": {
+        "mPFS": "9.7 months (CPS≥10, vs 5.6, HR=0.65)",
+        "mOS": "23.0 months (CPS≥10, vs 16.1, HR=0.73)",
+        "ORR": "53%",
+        "source": "KEYNOTE-355"
+      },
+      "safety": {
+        "grade3PlusTRAE": "68% (immune-related events)",
+        "discontinuation": "18%"
+      },
+      "notes": "Standard for PD-L1+ TNBC. EFS benefit in early TNBC (KEYNOTE-522).",
+      "sales": {
+        "2023": "$25.0B (all indications)",
+        "2024": "$29.5B",
+        "trend": "Growing"
+      }
+    },
+    {
+      "id": "olaparib",
+      "name": "Olaparib",
+      "brandName": "Lynparza",
+      "company": "AZ",
+      "mechanism": "PARP inhibitor",
+      "indication": "BRCA-mutated HER2- advanced breast cancer, Adjuvant (gBRCA TNBC)",
+      "isSOC": true,
+      "approval": {
+        "us": "2018",
+        "cn": "Approved"
+      },
+      "stage": "Approved",
+      "line": "1L (gBRCA), Adjuvant (gBRCA TNBC)",
+      "keyTrial": "OlympiAD (MBC), OlympiA (Adjuvant)",
+      "efficacy": {
+        "mPFS": "7.0 months (vs 4.2, HR=0.58)",
+        "mOS": "19.3 months (vs 17.1, HR=0.90, NS)",
+        "ORR": "60%",
+        "source": "OlympiAD (vs chemotherapy)"
+      },
+      "safety": {
+        "grade3PlusTRAE": "37% (anemia 16%, fatigue 4%)",
+        "discontinuation": "5%"
+      },
+      "notes": "First PARP inhibitor approved for breast cancer. Important for BRCA carriers.",
+      "sales": {
+        "2023": "$2.85B (all indications)",
+        "2024": "$3.21B",
+        "trend": "Stable"
+      }
+    }
+  ],
+  "pipeline": [
+    {
+      "id": "inavolisib",
+      "name": "Inavolisib",
+      "brandName": "NA",
+      "company": "Roche/Genentech",
+      "mechanism": "PI3Kα inhibitor",
+      "indication": "HR+/HER2- (PIK3CA mutated)",
+      "stage": "Phase 3",
+      "line": "1L",
+      "keyTrial": "INAVO120",
+      "efficacy": {
+        "mPFS": "Pending (Phase 3)",
+        "mOS": "Pending",
+        "ORR": "Pending",
+        "source": "Phase 2 data"
+      },
+      "notes": "Inavolisib + palbociclib + fulvestrant in INAVO120. Showing promising efficacy with better tolerability than alpelisib."
+    },
+    {
+      "id": "camizestrant",
+      "name": "Camizestrant",
+      "brandName": "NA",
+      "company": "AstraZeneca",
+      "mechanism": "Oral SERD",
+      "indication": "HR+/HER2- (ESR1 mutated)",
+      "stage": "Phase 3",
+      "line": "2L+ (post-CDK4/6i)",
+      "keyTrial": "SERENA-6",
+      "efficacy": {
+        "mPFS": "Pending (Phase 3)",
+        "mOS": "Pending",
+        "ORR": "Pending",
+        "source": "Phase 2 data"
+      },
+      "notes": "Next-generation oral SERD. Data expected 2025. Competing with elacestrant."
+    },
+    {
+      "id": "dato-dxd",
+      "name": "Datopotamab deruxtecan",
+      "brandName": "Datroway",
+      "company": "AZ/Daiichi Sankyo",
+      "mechanism": "TROP2-directed ADC",
+      "indication": "HR+/HER2- MBC, TNBC",
+      "stage": "Phase 3",
+      "line": "2L+ (post-CDK4/6i)",
+      "keyTrial": "TROPION-Breast01",
+      "efficacy": {
+        "mPFS": "6.9 months (HR+/HER2-, vs 4.9, HR=0.63)",
+        "mOS": "Pending",
+        "ORR": "36%",
+        "source": "TROPION-Breast01"
+      },
+      "notes": "Approved Jan 2025 for HR+/HER2- (US). Lower ILD risk than SG."
+    },
+    {
+      "id": "lae002",
+      "name": "LAE002 (Afuresertib)",
+      "brandName": "NA",
+      "company": "Laekna",
+      "mechanism": "AKT inhibitor (pan-AKT)",
+      "indication": "HR+/HER2- (PIK3CA/AKT1/PTEN altered)",
+      "stage": "Phase 3",
+      "line": "2L+ (post-CDK4/6i)",
+      "keyTrial": "AFFIRM-205 (China)",
+      "efficacy": {
+        "mPFS": "7.3 months (Phase 2)",
+        "mOS": "Pending",
+        "ORR": "33.3%",
+        "source": "Phase 1b (China)"
+      },
+      "notes": "China Phase 3 ongoing. Partnered with Qilu Pharmaceutical."
+    }
+  ]
+}

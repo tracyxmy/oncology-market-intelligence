@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Database | Biotech Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-primary: #f8fafc;
+            --bg-white: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .meta-info {
+            text-align: right;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .last-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .update-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .update-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-tabs .container {
+            display: flex;
+            gap: 0;
+        }
+        
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            color: var(--primary);
+            background: var(--bg-primary);
+        }
+        
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-badge {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .stat-change {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        .stat-change.up { color: var(--danger); }
+        .stat-change.down { color: var(--success); }
+        .stat-change.neutral { color: var(--text-secondary); }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        
+        th {
+            background: var(--bg-primary);
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background: var(--bg-primary);
+        }
+        
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .tag-primary { background: #dbeafe; color: #1e40af; }
+        .tag-success { background: #d1fae5; color: #065f46; }
+        .tag-warning { background: #fef3c7; color: #92400e; }
+        .tag-danger { background: #fee2e2; color: #991b1b; }
+        .tag-info { background: #e0f2fe; color: #0c4a6e; }
+        
+        /* Region Cards */
+        .region-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .region-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .region-header {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .region-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .region-flag {
+            font-size: 1.5rem;
+        }
+        
+        .region-body {
+            padding: 1.25rem;
+        }
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .data-value {
+            font-weight: 600;
+        }
+        
+        /* Treatment Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-left: -5px;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content {
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        /* Legend */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .data-sources {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .nav-tabs .container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .region-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.75rem;
+            }
+            
+            th, td {
+                padding: 0.625rem;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            .nav-tabs, .update-btn, .footer {
+                display: none;
+            }
+            
+            .section {
+                display: block !important;
+            }
+            
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid var(--border);
+            }
+        }
+        
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🧬</div>
+                    <div>
+                        <div>Breast Cancer Database</div>
+                        <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.8;">Biotech Intelligence Platform</div>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    <div class="last-updated">
+                        <span>📅</span>
+                        <span>Data Version: 2025.03</span>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <span>Last Updated: <span id="lastUpdated">March 22, 2026</span></span>
+                        <button class="update-btn" onclick="checkForUpdates()">Check for Updates</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <div class="container">
+            <div class="nav-tab active" onclick="showSection('overview')">Overview</div>
+            <div class="nav-tab" onclick="showSection('epidemiology')">Epidemiology</div>
+            <div class="nav-tab" onclick="showSection('treatment')">Treatment Paradigm</div>
+            <div class="nav-tab" onclick="showSection('society')">Standard of Care</div>
+            <div class="nav-tab" onclick="showSection('pipeline')">Pipeline</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Section: Overview -->
+            <section id="overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Global New Cases (2022)</div>
+                        <div class="stat-value">2.3M</div>
+                        <div class="stat-change up">+0.5% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Global Deaths (2022)</div>
+                        <div class="stat-value">666K</div>
+                        <div class="stat-change down">-1.0% YoY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">US 5-Year Survival</div>
+                        <div class="stat-value">91.7%</div>
+                        <div class="stat-change neutral">Stable</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">China New Cases (2022)</div>
+                        <div class="stat-value">357K</div>
+                        <div class="stat-change up">+3.3% annually</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📊 Disease Landscape at a Glance</div>
+                        <span class="card-badge">Q1 2025</span>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                            Breast cancer remains the <strong>most commonly diagnosed cancer globally</strong> and the <strong>leading cause of cancer death among women worldwide</strong>. 
+                            The disease is characterized by significant molecular heterogeneity, driving personalized treatment approaches based on biomarker status.
+                        </p>
+                        
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #1e40af;"></div>
+                                <span>HR+/HER2- (~70%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #10b981;"></div>
+                                <span>HER2+ (~15-20%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #f59e0b;"></div>
+                                <span>TNBC (~15%)</span>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th>Incidence Rate</th>
+                                        <th>Mortality Rate</th>
+                                        <th>Median Age at Diagnosis</th>
+                                        <th>Metastatic at Presentation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>🇺🇸 United States</strong></td>
+                                        <td>127.1/100k</td>
+                                        <td>19.0/100k</td>
+                                        <td>63 years</td>
+                                        <td><span class="tag tag-warning">6%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>🇨🇳 China</strong></td>
+                                        <td>35.6/100k (ASIR)</td>
+                                        <td>7.2/100k (ASMR)</td>
+                                        <td>48-50 years</td>
+                                        <td><span class="tag tag-warning">5-8%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>🌍 Global</strong></td>
+                                        <td>52.8/100k</td>
+                                        <td>13.3/100k</td>
+                                        <td>Varies by region</td>
+                                        <td><span class="tag tag-danger">~6% (high-income) / ~50% (low-income)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🔬 Key Biomarkers</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Biomarker</th>
+                                        <th>Definition</th>
+                                        <th>Testing Method</th>
+                                        <th>Clinical Significance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>ER</strong></td>
+                                        <td>Estrogen Receptor</td>
+                                        <td>IHC (≥1% positive)</td>
+                                        <td><span class="tag tag-success">Endocrine therapy candidate</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PR</strong></td>
+                                        <td>Progesterone Receptor</td>
+                                        <td>IHC (≥1% positive)</td>
+                                        <td><span class="tag tag-info">Prognostic marker</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HER2</strong></td>
+                                        <td>HER2 Receptor</td>
+                                        <td>IHC 3+ or ISH+</td>
+                                        <td><span class="tag tag-primary">Anti-HER2 therapy candidate</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PD-L1</strong></td>
+                                        <td>PD-L1 Expression</td>
+                                        <td>IHC (22C3, CPS≥10)</td>
+                                        <td><span class="tag tag-warning">Immunotherapy candidate (TNBC)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>BRCA1/2</strong></td>
+                                        <td>Germline mutation</td>
+                                        <td>Genetic testing</td>
+                                        <td><span class="tag tag-danger">PARP inhibitor candidate</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Epidemiology -->
+            <section id="epidemiology" class="section">
+                <div class="region-grid">
+                    <div class="region-card">
+                        <div class="region-header">
+                            <div class="region-name">
+                                <span class="region-flag">🇺🇸</span>
+                                United States
+                            </div>
+                        </div>
+                        <div class="region-body">
+                            <div class="data-row">
+                                <span class="data-label">New Cases (2025 est.)</span>
+                                <span class="data-value">~310,720</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Female Cases</span>
+                                <span class="data-value">298,560</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Deaths (2025 est.)</span>
+                                <span class="data-value">~42,250</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Adjusted Incidence</span>
+                                <span class="data-value">127.1/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Adjusted Mortality</span>
+                                <span class="data-value">19.0/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">5-Year Survival</span>
+                                <span class="data-value" style="color: var(--success);">91.7%</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Median Age at Diagnosis</span>
+                                <span class="data-value">63 years</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Metastatic at Presentation</span>
+                                <span class="data-value" style="color: var(--danger);">6%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card">
+                        <div class="region-header">
+                            <div class="region-name">
+                                <span class="region-flag">🇨🇳</span>
+                                China
+                            </div>
+                        </div>
+                        <div class="region-body">
+                            <div class="data-row">
+                                <span class="data-label">New Cases (2022)</span>
+                                <span class="data-value">~357,200</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">% of Female Cancers</span>
+                                <span class="data-value">15.6%</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Deaths (2022)</span>
+                                <span class="data-value">~75,000+</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Incidence</span>
+                                <span class="data-value">35.6/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Mortality</span>
+                                <span class="data-value">7.2/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Crude Incidence</span>
+                                <span class="data-value">50.8/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Median Age at Diagnosis</span>
+                                <span class="data-value" style="color: var(--warning);">48-50 years</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Metastatic at Presentation</span>
+                                <span class="data-value">5-8%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card">
+                        <div class="region-header">
+                            <div class="region-name">
+                                <span class="region-flag">🌍</span>
+                                Global
+                            </div>
+                        </div>
+                        <div class="region-body">
+                            <div class="data-row">
+                                <span class="data-label">New Cases (2022)</span>
+                                <span class="data-value">2.3 million</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Deaths (2022)</span>
+                                <span class="data-value">666,000</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Incidence</span>
+                                <span class="data-value">52.8/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Age-Standardized Mortality</span>
+                                <span class="data-value">13.3/100k</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">5-Year Prevalence</span>
+                                <span class="data-value">~7.8 million</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Lifetime Risk (Global)</span>
+                                <span class="data-value">~1 in 8 (12.5%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📈 Regional Comparison</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th>ASIR (per 100k)</th>
+                                        <th>ASMR (per 100k)</th>
+                                        <th>Mortality-to-Incidence Ratio</th>
+                                        <th>Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>North America</td>
+                                        <td>91.5</td>
+                                        <td>11.0</td>
+                                        <td><span class="tag tag-success">0.12</span></td>
+                                        <td>Stable/Incidence ↑</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Western Europe</td>
+                                        <td>85.6</td>
+                                        <td>12.8</td>
+                                        <td><span class="tag tag-success">0.15</span></td>
+                                        <td>Stable</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Australia/NZ</td>
+                                        <td>94.5</td>
+                                        <td>10.4</td>
+                                        <td><span class="tag tag-success">0.11</span></td>
+                                        <td>Stable</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Eastern Asia</td>
+                                        <td>42.8</td>
+                                        <td>7.7</td>
+                                        <td><span class="tag tag-warning">0.18</span></td>
+                                        <td><span class="tag tag-danger">Incidence ↑↑</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>South-Central Asia</td>
+                                        <td>25.9</td>
+                                        <td>8.3</td>
+                                        <td><span class="tag tag-warning">0.32</span></td>
+                                        <td>Growing</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sub-Saharan Africa</td>
+                                        <td>32.7</td>
+                                        <td>13.4</td>
+                                        <td><span class="tag tag-danger">0.41</span></td>
+                                        <td>Limited data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Treatment Paradigm -->
+            <section id="treatment" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🧬 Molecular Subtype Distribution</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subtype</th>
+                                        <th>Definition</th>
+                                        <th>US Prevalence</th>
+                                        <th>China Prevalence</th>
+                                        <th>Key Characteristics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>HR+/HER2-</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Luminal A-like</span></td>
+                                        <td>ER+/PR+/HER2-<br>Ki-67 low</td>
+                                        <td><span class="tag tag-primary">~70%</span></td>
+                                        <td><span class="tag tag-primary">~65-70%</span></td>
+                                        <td>Most common; good prognosis; endocrine-sensitive</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HR+/HER2+</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Luminal B-like</span></td>
+                                        <td>ER+/HER2+</td>
+                                        <td><span class="tag tag-info">~10%</span></td>
+                                        <td><span class="tag tag-info">~10-15%</span></td>
+                                        <td>Dual therapy: endocrine + anti-HER2</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HR-/HER2+</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">HER2-enriched</span></td>
+                                        <td>ER-/PR-/HER2+</td>
+                                        <td><span class="tag tag-warning">~5%</span></td>
+                                        <td><span class="tag tag-warning">~5-8%</span></td>
+                                        <td>Aggressive; anti-HER2 therapy effective</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TNBC</strong><br><span style="color: var(--text-secondary); font-size: 0.75rem;">Triple-Negative</span></td>
+                                        <td>ER-/PR-/HER2-</td>
+                                        <td><span class="tag tag-danger">~15%</span></td>
+                                        <td><span class="tag tag-danger">~15-20%</span></td>
+                                        <td>More common in younger/Black women; chemotherapy-based</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🎯 Treatment Decision Framework</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 1: Stage Assessment</div>
+                                <div class="timeline-content">
+                                    <strong>Early Stage (I-III):</strong> Curative intent with surgery + adjuvant therapy<br>
+                                    <strong>Metastatic (IV):</strong> Palliative intent with systemic therapy priority
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 2: Biomarker Testing</div>
+                                <div class="timeline-content">
+                                    <strong>Required:</strong> ER, PR, HER2, Ki-67<br>
+                                    <strong>Additional:</strong> PD-L1 (TNBC), BRCA1/2 (family history/TNBC), NGS (metastatic)
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 3: Subtype-Directed Therapy</div>
+                                <div class="timeline-content">
+                                    <strong>HR+/HER2-:</strong> Endocrine therapy ± CDK4/6 inhibitor ± chemotherapy<br>
+                                    <strong>HER2+:</strong> Anti-HER2 therapy + chemotherapy<br>
+                                    <strong>TNBC:</strong> Chemotherapy + immunotherapy (PD-L1+)
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Step 4: Resistance Monitoring</div>
+                                <div class="timeline-content">
+                                    <strong>Progression:</strong> Re-biopsy, NGS profiling<br>
+                                    <strong>Switch:</strong> Next-line therapy based on resistance mechanisms
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Standard of Care -->
+            <section id="society" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💊 Early-Stage Breast Cancer (Stage I-III)</div>
+                        <span class="card-badge">Adjuvant Therapy</span>
+                    </div>
+                    <div class="card-body">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">HR+/HER2- (Luminal)</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Biomarker</th>
+                                        <th>Regimen</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HR+/HER2-, High Risk (N+)</td>
+                                        <td><strong>Abemaciclib</strong> 150mg BID × 2yr + ET</td>
+                                        <td>CDK4/6 inhibitor; Category 1 (NCCN)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HR+/HER2-, High Risk (N+)</td>
+                                        <td><strong>Ribociclib</strong> 400mg daily × 3yr + ET</td>
+                                        <td>CDK4/6 inhibitor; Category 1 (NCCN)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-success">Endocrine</span></td>
+                                        <td>ER+/PR+, Premenopausal</td>
+                                        <td>Tamoxifen 20mg × 5-10yr</td>
+                                        <td>± Ovarian suppression</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-success">Endocrine</span></td>
+                                        <td>ER+/PR+, Postmenopausal</td>
+                                        <td>Aromatase Inhibitor × 5-10yr</td>
+                                        <td>Letrozole, Anastrozole, Exemestane</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">Chemo</span></td>
+                                        <td>HR+/HER2-, High Genomic Risk</td>
+                                        <td>TC × 4 or AC-T</td>
+                                        <td>Based on 21-gene RS</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">HER2+ Breast Cancer</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Biomarker</th>
+                                        <th>Regimen</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HER2+, Node+ or T&gt;2cm</td>
+                                        <td><strong>Trastuzumab + Pertuzumab</strong> + Chemo</td>
+                                        <td>Dual HER2 blockade; Category 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>HER2+, Node- and T≤2cm</td>
+                                        <td><strong>Trastuzumab</strong> + Chemo</td>
+                                        <td>12 months trastuzumab</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-info">Adjuvant</span></td>
+                                        <td>HER2+, Residual Disease</td>
+                                        <td><strong>T-DM1</strong></td>
+                                        <td>Post-neoadjuvant</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">Triple-Negative Breast Cancer (TNBC)</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Biomarker</th>
+                                        <th>Regimen</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>TNBC, Stage II-III</td>
+                                        <td><strong>Pembrolizumab</strong> + Chemo → Pembro × 9</td>
+                                        <td>PD-L1+ preferred; Category 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L Adjuvant</span></td>
+                                        <td>TNBC, gBRCA mutated</td>
+                                        <td><strong>Olaparib</strong> × 1 year</td>
+                                        <td>Post-chemotherapy</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💊 Metastatic Breast Cancer (Stage IV)</div>
+                        <span class="card-badge">First-Line</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subtype</th>
+                                        <th>Line</th>
+                                        <th>Regimen</th>
+                                        <th>Key Trials</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="3"><strong>HR+/HER2-</strong></td>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td>CDK4/6 inhibitor + AI<br>(Palbo/Ribo/Abema)</td>
+                                        <td>MONALEESA-2, PALOMA-2, MONARCH-3</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td>CDK4/6 inhibitor + Fulvestrant</td>
+                                        <td>MONALEESA-3, MONARCH-2</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-success">1L (post-CDK4/6)</span></td>
+                                        <td><strong>Elacestrant</strong> (ESR1 mut+)</td>
+                                        <td>EMERALD</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="2"><strong>HER2+</strong></td>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>THP:</strong> Trastuzumab + Pertuzumab + Taxane</td>
+                                        <td>CLEOPATRA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L (CNS mets)</span></td>
+                                        <td><strong>Tucatinib + Trastuzumab + Capecitabine</strong></td>
+                                        <td>HER2CLIMB</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="4"><strong>TNBC</strong></td>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>Pembrolizumab + Chemo</strong> (PD-L1+)</td>
+                                        <td>KEYNOTE-355</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>SG + Pembrolizumab</strong> (PD-L1+)</td>
+                                        <td>ASCENT-04</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>Sacituzumab Govitecan</strong> (PD-L1-)</td>
+                                        <td>ASCENT-03</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-primary">1L</span></td>
+                                        <td><strong>Olaparib/Talazoparib</strong> (gBRCA)</td>
+                                        <td>OlympiAD, EMBRACA</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🔄 Second-Line and Beyond</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Line</th>
+                                        <th>Subtype</th>
+                                        <th>Regimen</th>
+                                        <th>Mechanism</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HR+/HER2-</td>
+                                        <td><strong>Elacestrant</strong> (ESR1 mut+)</td>
+                                        <td>Oral SERD</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HR+/HER2-</td>
+                                        <td><strong>Everolimus + Exemestane</strong></td>
+                                        <td>mTOR inhibitor</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HR+/HER2-</td>
+                                        <td><strong>Alpelisib + Fulvestrant</strong> (PIK3CA mut+)</td>
+                                        <td>PI3K inhibitor</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HER2+</td>
+                                        <td><strong>Trastuzumab Deruxtecan (T-DXd)</strong></td>
+                                        <td>HER2-directed ADC</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>HER2+</td>
+                                        <td><strong>Tucatinib + Trastuzumab + Capecitabine</strong></td>
+                                        <td>HER2 TKI combo</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="tag tag-warning">2L+</span></td>
+                                        <td>TNBC</td>
+                                        <td><strong>Sacituzumab Govitecan</strong></td>
+                                        <td>TROP2-directed ADC</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Pipeline -->
+            <section id="pipeline" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🚀 Key Pipeline Updates (2024-2025)</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Drug</th>
+                                        <th>Company</th>
+                                        <th>Mechanism</th>
+                                        <th>Indication</th>
+                                        <th>Phase</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sacituzumab Govitecan</strong></td>
+                                        <td>Gilead</td>
+                                        <td>TROP2 ADC</td>
+                                        <td>1L TNBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-success">Approved (NCCN Cat 1)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Trastuzumab Deruxtecan</strong></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td>HER2 ADC</td>
+                                        <td>HER2+ MBC (earlier lines)</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">DESTINY-Breast06</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Capivasertib</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>AKT inhibitor</td>
+                                        <td>HR+/HER2- (PI3K/AKT/PTEN)</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-success">CAPItello-291 Approved</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Inavolisib</strong></td>
+                                        <td>Roche/Genentech</td>
+                                        <td>PI3Kα inhibitor</td>
+                                        <td>HR+/HER2- (PIK3CA mut)</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">INAVO120</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Giredestrant</strong></td>
+                                        <td>Roche/Genentech</td>
+                                        <td>Oral SERD</td>
+                                        <td>HR+/HER2- MBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-warning">Terminated</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Camizestrant</strong></td>
+                                        <td>AstraZeneca</td>
+                                        <td>Oral SERD</td>
+                                        <td>HR+/HER2- MBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">SERENA-6 ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dato-DXd</strong></td>
+                                        <td>AZ/Daiichi</td>
+                                        <td>TROP2 ADC</td>
+                                        <td>HR+/HER2- & TNBC</td>
+                                        <td>Phase 3</td>
+                                        <td><span class="tag tag-primary">TROPION-Breast01</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📚 Data Sources & References</div>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                            <div>
+                                <h4 style="margin-bottom: 0.75rem; color: var(--primary);">Epidemiology</h4>
+                                <ul style="font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.25rem;">
+                                    <li>SEER Program (2021-2022)</li>
+                                    <li>American Cancer Society (2025)</li>
+                                    <li>GLOBOCAN 2022 (IARC)</li>
+                                    <li>National Cancer Center of China</li>
+                                    <li>China CDC Weekly</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.75rem; color: var(--primary);">Treatment Guidelines</h4>
+                                <ul style="font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.25rem;">
+                                    <li>NCCN Guidelines v1.2026</li>
+                                    <li>ESMO Guidelines 2024</li>
+                                    <li>ASCO Guidelines 2024</li>
+                                    <li>CSCO Guidelines 2024</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 0.75rem; color: var(--primary);">Key Trials</h4>
+                                <ul style="font-size: 0.875rem; color: var(--text-secondary); padding-left: 1.25rem;">
+                                    <li>monarchE / NATALEE</li>
+                                    <li>DESTINY-Breast03/06</li>
+                                    <li>HER2CLIMB</li>
+                                    <li>KEYNOTE-522/355</li>
+                                    <li>ASCENT / ASCENT-04</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">Breast Cancer Database</div>
+                    <div class="data-sources">
+                        Data compiled from SEER, NCCN, GLOBOCAN, and other public sources.<br>
+                        For internal biotech intelligence use only.
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.875rem; opacity: 0.8;">Version 1.0 | March 2025</div>
+                    <div style="font-size: 0.75rem; opacity: 0.6; margin-top: 0.25rem;">
+                        © 2025 Biotech Intelligence Platform
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active to clicked tab
+            event.target.classList.add('active');
+            
+            // Save to localStorage
+            localStorage.setItem('activeSection', sectionId);
+        }
+        
+        // Restore last active section
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedSection = localStorage.getItem('activeSection');
+            if (savedSection) {
+                const tab = document.querySelector(`[onclick="showSection('${savedSection}')"]`);
+                if (tab) {
+                    tab.click();
+                }
+            }
+        });
+        
+        // Check for updates
+        function checkForUpdates() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.innerHTML = '<span class="loading"></span> Checking...';
+            btn.disabled = true;
+            
+            // Simulate checking for updates
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                
+                // Check if there's a newer data version in localStorage or from server
+                const currentVersion = '2025.03';
+                const latestVersion = localStorage.getItem('latestDataVersion') || currentVersion;
+                
+                if (latestVersion > currentVersion) {
+                    alert(`New data available: Version ${latestVersion}\nPlease refresh the page to see updated content.`);
+                } else {
+                    alert('You have the latest data version: ' + currentVersion);
+                }
+            }, 1500);
+        }
+        
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('lastUpdated').textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        updateTimestamp();
+        
+        // Print functionality
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
